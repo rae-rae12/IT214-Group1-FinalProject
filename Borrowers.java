@@ -1,122 +1,285 @@
-// public class Borrowers {
-//     import javax.swing.*;
-//     import javax.swing.table.DefaultTableModel;
-//     import java.awt.*;
-//     import java.awt.event.ActionEvent;
-//     import java.awt.event.ActionListener;
-//     import java.sql.Connection;
-//     import java.sql.PreparedStatement;
-//     import java.sql.ResultSet;
-//     import java.sql.SQLException;
-//     import java.sql.Statement;
+ public class Borrowers {
+   import javax.swing.*;
+    import javax.swing.table.DefaultTableModel;
+    import java.awt.*;
+    import java.awt.event.ActionEvent;
+    import java.awt.event.ActionListener;
+    import java.sql.Connection;
+    import java.sql.PreparedStatement;
+    import java.sql.ResultSet;
+    import java.sql.SQLException;
+    import java.sql.Statement;
 
-    //     public class Borrowers extends JPanel {
-    //         Color darkBlue = new Color (20, 45, 75);
-    //         Color lightBlue = new Color (240, 245, 250);
-    //         Color btblue = new Color (37, 99, 180);
+         public class Borrowers extends JPanel {
+            Color darkBlue = new Color (20, 45, 75);
+            Color lightBlue = new Color (240, 245, 250);
+            Color btblue = new Color (37, 99, 180);
 
-    //         JTextField idField = new JTextField();
-    //         JTextField nameField = new JTextField();
-    //         JTextField sectionField = new JTextField();
-    //         JTextField searchField = new JTextField(20);
-    //         JComboBox<String> statusBox;
+            JTextField idField = new JTextField();
+            JTextField nameField = new JTextField();
+            JTextField sectionField = new JTextField();
+            JTextField searchField = new JTextField(20);
+            JComboBox<String> statusBox;
 
-    //         JButton registerBtn = new JButton("Register Student");
-    //         JButton searchBtn = new JButton("Search");      
-    //         JButton showAllBtn = new JButton("Show All");
-    //         JButton toggleStatusBtn = new JButton("Toggle Allowed / Blocked");
-    //         JButton deleteBtn = new JButton("Remove Student");
-    //         JButton backBtn = new JButton("Back to Dashboard");
+             JButton registerBtn = new JButton("Register Student");
+             JButton searchBtn = new JButton("Search");      
+             JButton showAllBtn = new JButton("Show All");
+             JButton toggleStatusBtn = new JButton("Toggle Allowed / Blocked");
+             JButton deleteBtn = new JButton("Remove Student");
+             JButton backBtn = new JButton("Back to Dashboard");
 
-    //         DefaultTableModel tableModel;
-    //         JTable borrowerTable;
+             DefaultTableModel tableModel;
+             JTable borrowerTable;
 
-    //         public Borrowers(CardLayout layout, JPanel main){
-    //             setLayout(new BorderLayout(15, 15));
-    //             setBackground(lightBlue);
-    //             setBorder(BorderFactory.createEmptyBorder(25, 30, 25, 30));
+             public Borrowers(CardLayout layout, JPanel main){
+             setLayout(new BorderLayout(15, 15));
+             setBackground(lightBlue);
+             setBorder(BorderFactory.createEmptyBorder(25, 30, 25, 30));
 
-    //             JPanel topHeader = new JPanel(new BorderLayout());
-    //             topHeader.setBackground(lightBlue);
+                JPanel topHeader = new JPanel(new BorderLayout());
+                topHeader.setBackground(lightBlue);
 
-    //             JLabel title = new JLabel("Manage Borrowers");
-    //             title.setFont(new Font("Times New Roman", Font.BOLD, 25));
-    //             title.setForeground(darkBlue);
+                JLabel title = new JLabel("Manage Borrowers");
+                title.setFont(new Font("Times New Roman", Font.BOLD, 25));
+                title.setForeground(darkBlue);
 
-    //             styleButton(backBtn, darkBlue);
-    //             topHeader.add(title, BorderLayout.WEST);
-    //             topHeader.add(backBtn, BorderLayout.EAST);
+                styleButton(backBtn, darkBlue);
+                topHeader.add(title, BorderLayout.WEST);
+                topHeader.add(backBtn, BorderLayout.EAST);
 
-    //             add(topHeader, BorderLayout.North);
+                add(topHeader, BorderLayout.North);
 
-    //             JPanel formPanel = new JPanel(new GridLayout(0, 1, 8, 8));
-    //             formPanel.setBackground(new Color(230, 240, 250));
-    //             formPanel.setPreferredSize(new Dimension(300, 0));
-    //             formPanel.setBorder(BorderFactory.createCompoundBorder(
-    //                 BorderFactory.createLineBorder(btblue, 2),
-    //                 BorderFactory.createEmptyBorder(20, 20, 20, 20)
-    //             ));
-    //             JLabel formTitle = new JLabel("Register New Student");
-    //             formTitle.setFont(new Font("Arial", Font.BOLD, 16));
-    //             formTitle.setForeground(darkBlue);
+                JPanel formPanel = new JPanel(new GridLayout(0, 1, 8, 8));
+                formPanel.setBackground(new Color(230, 240, 250));
+                formPanel.setPreferredSize(new Dimension(300, 0));
+                formPanel.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(btblue, 2),
+                BorderFactory.createEmptyBorder(20, 20, 20, 20)
+                 ));
+                 JLabel formTitle = new JLabel("Register New Student");
+                 formTitle.setFont(new Font("Arial", Font.BOLD, 16));
+                 formTitle.setForeground(darkBlue);
 
-    //             String[] statuses = {"Allowed", "Blocked"};
-    //             StatusBox = new JComboBox<String>(statuses);
+                 String[] statuses = {"Allowed", "Blocked"};
+                 StatusBox = new JComboBox<String>(statuses);
 
-    //             styleButton(registerBtn, btblue);
+                 styleButton(registerBtn, btblue);
 
-    //             formPanel.add(formTitle);
-    //             formPanel.add(new JLabel("Student ID:"));
-    //             formPanel.add(idField);
-    //             formPanel.add(new JLabel("Full Name:"));
-    //             formPanel.add(nameField);
-    //             formPanel.add(new JLabel("Year / Section:"));
-    //             formPanel.add(sectionField);
-    //             formPanel.add(new JLabel("Borrowing Status:"));
-    //             formPanel.add(statusBox);
-    //             formPanel.add(new JLabel(""));
-    //             formPanel.add(registerBtn);
+                 formPanel.add(formTitle);
+                 formPanel.add(new JLabel("Student ID:"));
+                 formPanel.add(idField);
+                 formPanel.add(new JLabel("Full Name:"));
+                 formPanel.add(nameField);
+                 formPanel.add(new JLabel("Year / Section:"));
+                 formPanel.add(sectionField);
+                 formPanel.add(new JLabel("Borrowing Status:"));
+                 formPanel.add(statusBox);
+                 formPanel.add(new JLabel(""));
+                 formPanel.add(registerBtn);
 
-    //             add(formPanel, BorderLayout.WEST);
+                 add(formPanel, BorderLayout.WEST);
 
-    //             JPanel centerPanel = new JPanel(new BorderLayout(10, 10));
-    //             centerPanel.setBackground(lightBlue);
+                 JPanel centerPanel = new JPanel(new BorderLayout(10, 10));
+                 centerPanel.setBackground(lightBlue);
 
-    //             JPanel searchPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
-    //             searchPanel.setBackground(lightBlue);
-    //             styleButton(searchBtn, btblue);
-    //             styleButton(showAllBtn, darkBlue);
+                 JPanel searchPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+                 searchPanel.setBackground(lightBlue);
+                 styleButton(searchBtn, btblue);
+                 styleButton(showAllBtn, darkBlue);
 
-    //             searchPanel.add(new JLabel("Search Name or ID:"));
-    //             searchPanel.add(searchField);
-    //             searchPanel.add(searchBtn);
-    //             searchPanel.add(showAllBtn);
+                 searchPanel.add(new JLabel("Search Name or ID:"));
+                 searchPanel.add(searchField);
+                 searchPanel.add(searchBtn);
+                 searchPanel.add(showAllBtn);
 
-    //             centerPanel.add(searchPanel, BorderLayout.NORTH);
+                 centerPanel.add(searchPanel, BorderLayout.NORTH);
 
-    //             String[] columns = {"Student ID", "Full Name", "Year / Section", "Status"};
-    //             tableModel = new DefaultTableModel(columns, 0);
-    //             borrowerTable = new JTable(tableModel);
-    //             borrowerTable.setRowHeight(25);
-    //             borrowerTable.getTableHeader().setBackground(darkBlue);
-    //             borrowerTable.getTableHeader().setForeground(Color.WHITE);
+                 String[] columns = {"Student ID", "Full Name", "Year / Section", "Status"};
+                 tableModel = new DefaultTableModel(columns, 0);
+                 borrowerTable = new JTable(tableModel);
+                 borrowerTable.setRowHeight(25);
+                 borrowerTable.getTableHeader().setBackground(darkBlue);
+                 borrowerTable.getTableHeader().setForeground(Color.WHITE);
 
-    //             JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-    //             bottomPanel.setBackground(lightBlue);
-    //             styleButton(toggleStatusBtn, btblue);
-    //             styleButton(deleteBtn, new Color(180, 40, 40));
+                 JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+                 bottomPanel.setBackground(lightBlue);
+                 styleButton(toggleStatusBtn, btblue);
+                 styleButton(deleteBtn, new Color(180, 40, 40));
 
-    //             bottomPanel.add(toggleStatusBtn);
-    //             bottomPanel.add(deleteBtn);
-    //             centerPanel.add(bottomPanel, BorderLayout.SOUTH);
+                 bottomPanel.add(toggleStatusBtn);
+                 bottomPanel.add(deleteBtn);
+                 centerPanel.add(bottomPanel, BorderLayout.SOUTH);
 
-    //             add(centerPanel, BorderLayout.CENTER);
+                 add(centerPanel, BorderLayout.CENTER);
 
-    //             loadBorrowers("");
-                
+                 loadBorrowers("");
+                 
+                 backBtn.addActionListener(new ActionListener(){
+                 public void actionPerformed(ActionEvent e){
+                    layout.show(main, "DASHBOARD");
+                 }
+             });
+                registerBtn.addActionListener(new ActionListener(){
+                    public void actionPerformed(ActionEvent e){
+                        registerStudent();
+                    }
+                });
+                searchBtn.addActionListener(new ActionListener(){
+                    public void actionPerformed(ActionEvent e){
+                        String keyword = searchField.getText().trim();
+                        loadBorrowers(keyword);
+                    }
+                });
+                showAllBtn.addActionListener(new ActionListener(){
+                    public void actionPerformed(ActionEvent e){
+                        searchField.setText("");
+                        loadBorrowers("");
+                    }
+                });
+                toggleStatusBtn.addActionListener(new ActionListener(){
+                    public void actionPerformed(ActionEvent e){
+                        toggleStudentStatus();
+                    }
+                });
+                deleteBtn.addActionListener(new ActionListener(){
+                    public void actionPerformed(ActionEvent e){
+                        deleteStudent();
+                    }
+                });
 
-    //         }
+                public void styleButton(JButton btn, Color bgColor){
+                    btn.setBackground(bgColor);
+                    btn.setForeground(Color.WHITE);
+                    btn.setFont(new Font("Arial", Font.BOLD, 12));
+                    btn.setFocusPainted(false);
+                }
+                public void loadBorrowers(String keyword){
+                    tableModel.setRowCount(0);
 
-    //     }
+                    try{
+                        Connection conn = DBConnection.getConnection();
+                        String sql;
+
+                        if (keyword.equals("")){
+                            sql = "SELECT * FROM borrowers";
+                        }else{
+                            sql = "SELECT * FROM borrowers WHER student_id LIKE '%" + keyword + "%' OR full_name LIKER '%" + keyword +"%'";
+                        }
+                        Statement stmt = conn.createStatement();
+                        ResultSet rs = stmt.executeQuery(sql);
+
+                        while (rs.next()){
+                            String id = rs.getString("student_id");
+                            String name = rs.getString("full_name");
+                            String section = rs.getString("section");
+                            String status = rs.getString("status");
+
+                            Object[] row = {id, name, section, status};
+                            tableModel.addRow(row);
+                        }
+                        rs.close();
+                        stmt.clode();
+                        conn.close();
+                    } catch (SQLException ex){
+                        JOptionPane.showMessageDialog(this, "Error loading data: " + ex.getMessage());
+                    }
+                }
+                public void registerStudent(){
+                    String id = idField.getText().trim();
+                    String name = nameField.getText().trim();
+                    String section = sectionField.getText().trim();
+                    String status = statusBox.getSelectedItem().toString();
+
+                    if(id.equals("") || section.equals("")){
+                        JOptionPane.showMessageDialog(this, "Please fill in all fields!");
+                    }
+                    try {
+                        Connection conn = DBConnection.getConnection();
+                        String sql = "INSERT INTO borrowers (student_id, section, status) VALUES (?, ?, ?, ?)";
+                        PreparedStatement pstmt = conn.PreparedStatement(sql);
+
+                        pstmt.setString(1, id);
+                        pstmt.setString(2, name);
+                        pstmt.setString(3, section);
+                        pstmt.setString(4, status);
+
+                        pstmt.executeUpdate();
+                        pstmt.close();
+                        conn.close();
+
+                        idField.setText("");
+                        nameField.setText("");
+                        loadBorrowers("");
+                        JOptionPane.showMessageDialog(this, "Student registered succesfully!");
+                    } catch (SQLException ex){
+                        JOptionPane.showMessageDialog(this, "Database Error: " ex.getMessage());
+                    }
+                }
+                public void toggleStudentStatus(){
+                    int selectedrow = borrowertable.getSelectedRow();
+
+                    if(selectedRow == -1){
+                        JOptionPane.showMessageDialog(this, "Please select a student from the table first.");
+                        return;
+                    }
+                    String studentID = tableModel.getValueAt(selectedRow, 0).toString();
+                    String currentStatus = tableModel.getValueAt(selectedRow, 3).toString();
+                    String newStatus;
+
+                    if(currentStatus.equals("Allowed")){
+                        newStatus = "Blocked";
+                    }else{
+                        newStatus = "Allowed";
+                    }
+                    try {
+                        Connection conn = DBConnection.getConnection();
+                        String sql = "UPDATE borrowers SET staus = ? WHERE student_id = ?";
+                        PreparedStatement pstmt = conn.PreparedStatement(sql);
+
+                        pstmt.setString(1, newStatus);
+                        pstmt.setString(2, studentID);
+                        pstmt.executeUpdate();
+
+                        pstmt.close();
+                        conn.close();
+
+                        loadBorrowers("");
+                    } catch (SQLException ex){
+                        JOptionPane.showMessageDialog(this, "Error uploading status: " + ex.getMessage());
+                    }
+                }
+                public void deleteStudent(){
+                    int selectedRow = borrowerTable.getSelectedRow();
+
+                    if (selectedRow == -1){
+                        JOptionPane.showMessageDialog(this, "Please select a student to remove.");
+                        return;
+                    }
+                    int choice = JOptionPane.showConfirmDialog(this, "Remove this student?", "Confirm", JOptionPane.YES_NO_OPTION);
+
+                    if (choice == JOptionPane.YES_OPTION){
+                        String studentId = tableModel.getValueAt(selectedRow, 0).toString();
+
+                        try {
+                            Connection conn = DBConnection.getConnection();
+                            String sql = "DELETE FROM borrowers WHERE student_id = ?";
+                            PreparedStatement pstmt = conn.PreparedStatement(sql);
+
+                            pstmt.setString(1, studentId);
+                            pstmt.executeUpdate();
+
+                            pstmt.close();
+                            conn.close();
+
+                            loadBorrowers("");
+                        }catch (SQLException ex){
+                            JOptionPane.showMessageDialog(this, "Error deleting student: " + ex.getMessage());
+                        }
+                    }
+                }
+
+              }
+
+            }
             
-    // }
+    }
