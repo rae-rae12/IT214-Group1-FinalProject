@@ -281,7 +281,7 @@ private JPanel dashboard() {
     side2.setBorder(BorderFactory.createEmptyBorder(25, 15, 20, 15));
 
     JLabel logo = new JLabel("Library Menu");
-    logo.setFont(new Font("Arial", Font.BOLD, 25));
+    logo.setFont(new Font("Arial", Font.BOLD, 19));
     logo.setForeground(Color.WHITE);
     logo.setAlignmentX(Component.CENTER_ALIGNMENT);
 
@@ -295,12 +295,6 @@ private JPanel dashboard() {
     side2.add(ikaduhaLogo);
     side2.add(Box.createVerticalStrut(45));
 
-    JLabel menu = new JLabel("MAIN MENU");
-    menu.setForeground(new Color(170, 190, 215));
-    menu.setFont(new Font("Arial", Font.BOLD, 11));
-
-    side2.add(menu);
-    side2.add(Box.createVerticalStrut(15));
 
     JButton books = new RoundedButton("Books", btblue, new Color(55, 120, 205));
     JButton borrowers = new RoundedButton("Borrowers", btblue, new Color(55, 120, 205));
@@ -311,9 +305,9 @@ private JPanel dashboard() {
     JButton[] menuButtons = {books, borrowers, borrowing, returns, overdue};
 
     for (JButton btn : menuButtons) {
-        btn.setAlignmentX(Component.LEFT_ALIGNMENT);
-        btn.setMaximumSize(new Dimension(220, 40));
-        btn.setPreferredSize(new Dimension(220, 40));
+        btn.setAlignmentX(Component.CENTER_ALIGNMENT);
+        btn.setMaximumSize(new Dimension(220, 45));
+         btn.setPreferredSize(new Dimension(260, 45));
 
         side2.add(btn);
         side2.add(Box.createVerticalStrut(12));
@@ -325,10 +319,10 @@ private JPanel dashboard() {
         "Logout", new Color(190, 65, 65), new Color(215, 75, 75)
     );
 
-    logout.setAlignmentX(Component.LEFT_ALIGNMENT);
-    logout.setMaximumSize(new Dimension(240, 45));
-    logout.setPreferredSize(new Dimension(220, 65));
-
+    logout.setAlignmentX(Component.CENTER_ALIGNMENT);
+    logout.setMaximumSize(new Dimension(220, 55));
+    logout.setPreferredSize(new Dimension(260, 55));
+  
     side2.add(logout);
 
     // MAIN CONTENT
