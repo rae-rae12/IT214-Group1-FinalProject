@@ -491,6 +491,11 @@ public class LibraryMain extends JFrame {
             layout.show(main, "LOGIN");
         });
 
+        books.addActionListener(e -> {
+        Books book = new Books();
+     book.setVisible(true);
+    });
+
     return Dform;
 }
 
