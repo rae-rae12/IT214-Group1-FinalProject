@@ -26,6 +26,7 @@ public class BorrowReturnPanel extends JPanel {
     private JTabbedPane tabs;
 
     public BorrowReturnPanel(CardLayout layout, JPanel main) {
+    
 
         setLayout(new BorderLayout());
 
