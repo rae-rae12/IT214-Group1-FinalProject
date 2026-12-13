@@ -499,7 +499,7 @@ public class LibraryMain extends JFrame {
         });
 
         books.addActionListener(e -> {
-        Books book = new Books();
+        Booksss book = new Booksss();
      book.setVisible(true);
     });
 
