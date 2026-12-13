@@ -248,7 +248,6 @@ public class Books extends JFrame {
         ex.printStackTrace();
     }
 
-    // Optional standalone test. LibraryMain.java remains the application's main class.
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> new Books().setVisible(true));
     }
