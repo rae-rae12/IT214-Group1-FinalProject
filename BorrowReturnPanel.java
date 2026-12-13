@@ -252,7 +252,7 @@ public class BorrowReturnPanel extends JPanel {
         }
     }
 
-    // ================= RETURNS =================
+    // ================= RETURNS ==================
 
     private JPanel createReturnsPanel() {
 
