@@ -278,15 +278,15 @@ private JPanel dashboard() {
     side2.setLayout(new BoxLayout(side2, BoxLayout.Y_AXIS));
     side2.setBackground(darkBlue);
     side2.setPreferredSize(new Dimension(220, 60));
-    side2.setBorder(BorderFactory.createEmptyBorder(25, 15, 20, 15));
+    side2.setBorder(BorderFactory.createEmptyBorder(25, 0, 20, 15));
 
-    JLabel logo = new JLabel("Library Menu");
-    logo.setFont(new Font("Arial", Font.BOLD, 25));
+    JLabel logo = new JLabel("DASHBOARD");
+    logo.setFont(new Font("Poppins", Font.BOLD, 25));
     logo.setForeground(Color.WHITE);
     logo.setAlignmentX(Component.CENTER_ALIGNMENT);
 
     JLabel ikaduhaLogo = new JLabel("SCHOOL LIBRARY");
-    ikaduhaLogo.setFont(new Font("Arial", Font.PLAIN, 11));
+    ikaduhaLogo.setFont(new Font("Poppins", Font.PLAIN, 11));
     ikaduhaLogo.setForeground(new Color(190, 210, 235));
     ikaduhaLogo.setAlignmentX(Component.CENTER_ALIGNMENT);
 
@@ -297,7 +297,7 @@ private JPanel dashboard() {
 
     JLabel menu = new JLabel("MAIN MENU");
     menu.setForeground(new Color(170, 190, 215));
-    menu.setFont(new Font("Arial", Font.BOLD, 11));
+    menu.setFont(new Font("Poppins", Font.BOLD, 11));
 
     side2.add(menu);
     side2.add(Box.createVerticalStrut(15));
@@ -345,13 +345,13 @@ private JPanel dashboard() {
     heading.setBackground(lightBlue);
 
     JLabel welcome = new JLabel("Dashboard");
-    welcome.setFont(new Font("Arial", Font.BOLD, 30));
+    welcome.setFont(new Font("Poppins", Font.BOLD, 30));
     welcome.setForeground(darkBlue);
 
     JLabel subtitle = new JLabel(
         "Welcome to your School Library Management System."
     );
-    subtitle.setFont(new Font("Arial", Font.PLAIN, 14));
+    subtitle.setFont(new Font("Poppins", Font.PLAIN, 14));
     subtitle.setForeground(Color.GRAY);
 
     heading.add(welcome);
@@ -359,7 +359,7 @@ private JPanel dashboard() {
     heading.add(subtitle);
 
     JLabel status = new JLabel(" LIBRARY ADMIN ");
-    status.setFont(new Font("Arial", Font.BOLD, 12));
+    status.setFont(new Font("Poppins", Font.BOLD, 12));
     status.setForeground(btblue);
     status.setBorder(BorderFactory.createCompoundBorder(
         BorderFactory.createLineBorder(new Color(190, 215, 245), 1, true),
@@ -394,13 +394,13 @@ private JPanel dashboard() {
     bottom.setBorder(BorderFactory.createEmptyBorder(20, 22, 20, 22));
 
     JLabel bottomTitle = new JLabel("Library Management Overview");
-    bottomTitle.setFont(new Font("Arial", Font.BOLD, 16));
+    bottomTitle.setFont(new Font("Poppins", Font.BOLD, 16));
     bottomTitle.setForeground(darkBlue);
 
     JLabel bottomText = new JLabel(
         "Manage books, borrowers, borrowing and returns efficiently."
     );
-    bottomText.setFont(new Font("Arial", Font.PLAIN, 13));
+    bottomText.setFont(new Font("Poppins", Font.PLAIN, 13));
     bottomText.setForeground(Color.GRAY);
 
     JPanel bottomContent = new JPanel();
@@ -545,7 +545,7 @@ class RoundedButton extends JButton {
         this.normal = normal;
         this.hover = hover;
 
-        setFont(new Font("Arial", Font.BOLD, 14));
+        setFont(new Font("Poppins", Font.BOLD, 14));
         setForeground(Color.WHITE);
         setFocusPainted(false);
         setBorderPainted(false);
