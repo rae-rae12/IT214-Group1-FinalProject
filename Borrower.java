@@ -1,5 +1,4 @@
- public class Borrowers {
-   import javax.swing.*;
+    import javax.swing.*;
     import javax.swing.table.DefaultTableModel;
     import java.awt.*;
     import java.awt.event.ActionEvent;
@@ -10,7 +9,8 @@
     import java.sql.SQLException;
     import java.sql.Statement;
 
-         public class Borrowers extends JPanel {
+ public class Borrower extends JPanel {
+   
             Color darkBlue = new Color (20, 45, 75);
             Color lightBlue = new Color (240, 245, 250);
             Color btblue = new Color (37, 99, 180);
@@ -31,7 +31,7 @@
              DefaultTableModel tableModel;
              JTable borrowerTable;
 
-             public Borrowers(CardLayout layout, JPanel main){
+             public Borrower (CardLayout layout, JPanel main){
              setLayout(new BorderLayout(15, 15));
              setBackground(lightBlue);
              setBorder(BorderFactory.createEmptyBorder(25, 30, 25, 30));
@@ -47,7 +47,7 @@
                 topHeader.add(title, BorderLayout.WEST);
                 topHeader.add(backBtn, BorderLayout.EAST);
 
-                add(topHeader, BorderLayout.North);
+                add(topHeader, BorderLayout.NORTH);
 
                 JPanel formPanel = new JPanel(new GridLayout(0, 1, 8, 8));
                 formPanel.setBackground(new Color(230, 240, 250));
@@ -61,9 +61,9 @@
                  formTitle.setForeground(darkBlue);
 
                  String[] statuses = {"Allowed", "Blocked"};
-                 StatusBox = new JComboBox<String>(statuses);
+                 statusBox = new JComboBox<String>(statuses);
 
-                 styleButton(registerBtn, btblue);
+                 styleButton (registerBtn, btblue);
 
                  formPanel.add(formTitle);
                  formPanel.add(new JLabel("Student ID:"));
@@ -146,8 +146,8 @@
                         deleteStudent();
                     }
                 });
-
-                public void styleButton(JButton btn, Color bgColor){
+            }
+                public void styleButton(JButton btn, Color bgColor) {
                     btn.setBackground(bgColor);
                     btn.setForeground(Color.WHITE);
                     btn.setFont(new Font("Arial", Font.BOLD, 12));
@@ -163,7 +163,7 @@
                         if (keyword.equals("")){
                             sql = "SELECT * FROM borrowers";
                         }else{
-                            sql = "SELECT * FROM borrowers WHER student_id LIKE '%" + keyword + "%' OR full_name LIKER '%" + keyword +"%'";
+                            sql = "SELECT * FROM borrowers WHERE student_id LIKE '%" + keyword + "%' OR full_name LIKE '%" + keyword +"%'";
                         }
                         Statement stmt = conn.createStatement();
                         ResultSet rs = stmt.executeQuery(sql);
@@ -178,7 +178,7 @@
                             tableModel.addRow(row);
                         }
                         rs.close();
-                        stmt.clode();
+                        stmt.close();
                         conn.close();
                     } catch (SQLException ex){
                         JOptionPane.showMessageDialog(this, "Error loading data: " + ex.getMessage());
@@ -196,7 +196,7 @@
                     try {
                         Connection conn = DBConnection.getConnection();
                         String sql = "INSERT INTO borrowers (student_id, section, status) VALUES (?, ?, ?, ?)";
-                        PreparedStatement pstmt = conn.PreparedStatement(sql);
+                        PreparedStatement pstmt = conn.prepareStatement(sql);
 
                         pstmt.setString(1, id);
                         pstmt.setString(2, name);
@@ -212,11 +212,11 @@
                         loadBorrowers("");
                         JOptionPane.showMessageDialog(this, "Student registered succesfully!");
                     } catch (SQLException ex){
-                        JOptionPane.showMessageDialog(this, "Database Error: " ex.getMessage());
+                        JOptionPane.showMessageDialog (this, "Database Error: " + ex.getMessage());
                     }
                 }
                 public void toggleStudentStatus(){
-                    int selectedrow = borrowertable.getSelectedRow();
+                    int selectedRow = borrowerTable.getSelectedRow();
 
                     if(selectedRow == -1){
                         JOptionPane.showMessageDialog(this, "Please select a student from the table first.");
@@ -233,8 +233,8 @@
                     }
                     try {
                         Connection conn = DBConnection.getConnection();
-                        String sql = "UPDATE borrowers SET staus = ? WHERE student_id = ?";
-                        PreparedStatement pstmt = conn.PreparedStatement(sql);
+                        String sql = "UPDATE borrowers SET status = ? WHERE student_id = ?";
+                        PreparedStatement pstmt = conn.prepareStatement(sql);
 
                         pstmt.setString(1, newStatus);
                         pstmt.setString(2, studentID);
@@ -263,7 +263,7 @@
                         try {
                             Connection conn = DBConnection.getConnection();
                             String sql = "DELETE FROM borrowers WHERE student_id = ?";
-                            PreparedStatement pstmt = conn.PreparedStatement(sql);
+                            PreparedStatement pstmt = conn.prepareStatement(sql);
 
                             pstmt.setString(1, studentId);
                             pstmt.executeUpdate();
@@ -272,14 +272,11 @@
                             conn.close();
 
                             loadBorrowers("");
-                        }catch (SQLException ex){
+                        } catch (SQLException ex){
                             JOptionPane.showMessageDialog(this, "Error deleting student: " + ex.getMessage());
                         }
                     }
                 }
-
-              }
-
             }
-            
-    }
+
+
