@@ -18,6 +18,12 @@
             JTextField idField = new JTextField();
             JTextField nameField = new JTextField();
             JTextField sectionField = new JTextField();
+            JComboBox<String> yearField = new JComboBox<>(new String[]{
+            "1st Year",
+            "2nd Year",
+            "3rd Year",
+            "4th Year"
+        });
             JTextField searchField = new JTextField(20);
             JComboBox<String> statusBox;
 
@@ -70,8 +76,10 @@
                  formPanel.add(idField);
                  formPanel.add(new JLabel("Full Name:"));
                  formPanel.add(nameField);
-                 formPanel.add(new JLabel("Year / Section:"));
+                 formPanel.add(new JLabel("Course / Section:"));
                  formPanel.add(sectionField);
+                 formPanel.add(new JLabel("Year Level:"));
+                 formPanel.add(yearField);
                  formPanel.add(new JLabel("Borrowing Status:"));
                  formPanel.add(statusBox);
                  formPanel.add(new JLabel(""));
@@ -94,12 +102,15 @@
 
                  centerPanel.add(searchPanel, BorderLayout.NORTH);
 
-                 String[] columns = {"Student ID", "Full Name", "Year / Section", "Status"};
+                 String[] columns = {"Student ID", "Full Name", "Course / Section","Year Level", "Status"};
                  tableModel = new DefaultTableModel(columns, 0);
                  borrowerTable = new JTable(tableModel);
                  borrowerTable.setRowHeight(25);
                  borrowerTable.getTableHeader().setBackground(darkBlue);
                  borrowerTable.getTableHeader().setForeground(Color.WHITE);
+
+                 JScrollPane scrollPane = new JScrollPane(borrowerTable);
+                 centerPanel.add(scrollPane, BorderLayout.CENTER);
 
                  JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
                  bottomPanel.setBackground(lightBlue);
@@ -154,66 +165,92 @@
                     btn.setFocusPainted(false);
                 }
                 public void loadBorrowers(String keyword){
+
                     tableModel.setRowCount(0);
 
-                    try{
+                    try {
                         Connection conn = DBConnection.getConnection();
+
                         String sql;
 
-                        if (keyword.equals("")){
+                        if(keyword.equals("")){
                             sql = "SELECT * FROM borrowers";
-                        }else{
-                            sql = "SELECT * FROM borrowers WHERE student_id LIKE '%" + keyword + "%' OR full_name LIKE '%" + keyword +"%'";
+                        } else {
+                            sql = "SELECT * FROM borrowers WHERE student_id LIKE ? OR full_name LIKE ?";
                         }
-                        Statement stmt = conn.createStatement();
-                        ResultSet rs = stmt.executeQuery(sql);
+
+                        PreparedStatement pstmt = conn.prepareStatement(sql);
+
+                        if(!keyword.equals("")){
+                            pstmt.setString(1, "%" + keyword + "%");
+                            pstmt.setString(2, "%" + keyword + "%");
+                        }
+
+                        ResultSet rs = pstmt.executeQuery();
 
                         while (rs.next()){
+
                             String id = rs.getString("student_id");
                             String name = rs.getString("full_name");
-                            String courseSection = rs.getString("course_section");
+                            String section = rs.getString("course_section");
+                            String year = rs.getString("year_level");
                             String status = rs.getString("status");
 
-                            Object[] row = {id, name, courseSection, status};
+                            Object[] row = {id, name, section, year, status};
+
                             tableModel.addRow(row);
                         }
+
                         rs.close();
-                        stmt.close();
+                        pstmt.close();
                         conn.close();
+
                     } catch (SQLException ex){
                         JOptionPane.showMessageDialog(this, "Error loading data: " + ex.getMessage());
                     }
                 }
                 public void registerStudent(){
+
                     String id = idField.getText().trim();
                     String name = nameField.getText().trim();
-                    String courseSection = sectionField.getText().trim();
+                    String section = sectionField.getText().trim();
+                    String year = yearField.getSelectedItem().toString();
                     String status = statusBox.getSelectedItem().toString();
 
-                    if(id.equals("") || name.equals("") || courseSection.equals("")){
+                    if(id.equals("") || name.equals("") || section.equals("")){
                     JOptionPane.showMessageDialog(this, "Please fill in all fields!");
                     return;
-  }
+}
+
                     try {
                         Connection conn = DBConnection.getConnection();
-                        String sql = "INSERT INTO borrowers (student_id, full_name, course_section, status) VALUES (?, ?, ?, ?)";
+
+                        String sql = "INSERT INTO borrowers (student_id, full_name, course_section, year_level, status) VALUES (?, ?, ?, ?, ?)";
+
                         PreparedStatement pstmt = conn.prepareStatement(sql);
 
                         pstmt.setString(1, id);
                         pstmt.setString(2, name);
-                        pstmt.setString(3, courseSection);
-                        pstmt.setString(4, status);
+                        pstmt.setString(3, section);
+                        pstmt.setString(4, year);
+                        pstmt.setString(5, status);
 
                         pstmt.executeUpdate();
+
                         pstmt.close();
                         conn.close();
 
                         idField.setText("");
                         nameField.setText("");
+                        sectionField.setText("");
+                        yearField.setSelectedIndex(0);
+
                         loadBorrowers("");
-                        JOptionPane.showMessageDialog(this, "Student registered succesfully!");
+
+                        JOptionPane.showMessageDialog(this, "Student registered successfully!");
+
                     } catch (SQLException ex){
-                        JOptionPane.showMessageDialog (this, "Database Error: " + ex.getMessage());
+                        JOptionPane.showMessageDialog(this, "Database Error: " + ex.getMessage());
                     }
                 }
                 public void toggleStudentStatus(){
@@ -224,7 +261,7 @@
                         return;
                     }
                     String studentID = tableModel.getValueAt(selectedRow, 0).toString();
-                    String currentStatus = tableModel.getValueAt(selectedRow, 3).toString();
+                    String currentStatus = tableModel.getValueAt(selectedRow, 4).toString();
                     String newStatus;
 
                     if(currentStatus.equals("Allowed")){
