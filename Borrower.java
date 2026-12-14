@@ -18,7 +18,12 @@
             JTextField idField = new JTextField();
             JTextField nameField = new JTextField();
             JTextField sectionField = new JTextField();
-            JTextField yearField = new JTextField();
+            JComboBox<String> yearField = new JComboBox<>(new String[]{
+            "1st Year",
+            "2nd Year",
+            "3rd Year",
+            "4th Year"
+        });
             JTextField searchField = new JTextField(20);
             JComboBox<String> statusBox;
 
@@ -209,13 +214,13 @@
                     String id = idField.getText().trim();
                     String name = nameField.getText().trim();
                     String section = sectionField.getText().trim();
-                    String year = yearField.getText().trim();
+                    String year = yearField.getSelectedItem().toString();
                     String status = statusBox.getSelectedItem().toString();
 
-                    if(id.equals("") || name.equals("") || section.equals("") || year.equals("")){
-                        JOptionPane.showMessageDialog(this, "Please fill in all fields!");
-                        return;
-                    }
+                    if(id.equals("") || name.equals("") || section.equals("")){
+                    JOptionPane.showMessageDialog(this, "Please fill in all fields!");
+                    return;
+}
 
                     try {
                         Connection conn = DBConnection.getConnection();
@@ -238,7 +243,7 @@
                         idField.setText("");
                         nameField.setText("");
                         sectionField.setText("");
-                        yearField.setText("");
+                        yearField.setSelectedIndex(0);
 
                         loadBorrowers("");
 
