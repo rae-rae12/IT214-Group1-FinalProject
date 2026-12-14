@@ -171,10 +171,10 @@
                         while (rs.next()){
                             String id = rs.getString("student_id");
                             String name = rs.getString("full_name");
-                            String section = rs.getString("section");
+                            String courseSection = rs.getString("course_section");
                             String status = rs.getString("status");
 
-                            Object[] row = {id, name, section, status};
+                            Object[] row = {id, name, courseSection, status};
                             tableModel.addRow(row);
                         }
                         rs.close();
@@ -187,20 +187,21 @@
                 public void registerStudent(){
                     String id = idField.getText().trim();
                     String name = nameField.getText().trim();
-                    String section = sectionField.getText().trim();
+                    String courseSection = sectionField.getText().trim();
                     String status = statusBox.getSelectedItem().toString();
 
-                    if(id.equals("") || section.equals("")){
-                        JOptionPane.showMessageDialog(this, "Please fill in all fields!");
-                    }
+                    if(id.equals("") || name.equals("") || courseSection.equals("")){
+                    JOptionPane.showMessageDialog(this, "Please fill in all fields!");
+                    return;
+  }
                     try {
                         Connection conn = DBConnection.getConnection();
-                        String sql = "INSERT INTO borrowers (student_id, section, status) VALUES (?, ?, ?, ?)";
+                        String sql = "INSERT INTO borrowers (student_id, full_name, course_section, status) VALUES (?, ?, ?, ?)";
                         PreparedStatement pstmt = conn.prepareStatement(sql);
 
                         pstmt.setString(1, id);
                         pstmt.setString(2, name);
-                        pstmt.setString(3, section);
+                        pstmt.setString(3, courseSection);
                         pstmt.setString(4, status);
 
                         pstmt.executeUpdate();
