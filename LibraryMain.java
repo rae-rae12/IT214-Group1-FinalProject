@@ -18,6 +18,7 @@ public class LibraryMain extends JFrame {
     CardLayout layout = new CardLayout();
     JPanel main = new JPanel(layout);
     BorrowReturnPanel borrowReturnPanel;
+    Borrower borrowers;
 
     // COLORS
     Color darkBlue = new Color(20, 45, 75);
@@ -36,6 +37,8 @@ public class LibraryMain extends JFrame {
         main.add(dashboard(), "DASHBOARD");
         borrowReturnPanel = new BorrowReturnPanel(layout, main);
         main.add(borrowReturnPanel, "BORROW_RETURN");
+        borrowers = new Borrower(layout, main);
+        main.add(borrowers, "BORROWER");
 
 
         add(main);
@@ -514,7 +517,9 @@ overdue.addActionListener(e -> {
     borrowReturnPanel.showTab(2);
     layout.show(main, "BORROW_RETURN");
 });
-
+borrowers.addActionListener(e -> {
+    layout.show(main, "BORROWER");
+});
 
     return Dform;
 }
