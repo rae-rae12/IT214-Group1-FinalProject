@@ -1,8 +1,13 @@
+
 import java.awt.*;
+import java.awt.event.*;
+import java.awt.geom.*;
 import java.sql.*;
 import java.time.LocalDate;
 import javax.swing.*;
+import javax.swing.border.*;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.DefaultTableCellRenderer;
 
 public class BorrowReturnPanel extends JPanel {
 
@@ -24,31 +29,60 @@ public class BorrowReturnPanel extends JPanel {
 
     private JTabbedPane tabs;
 
+    // COLORS
+    private final Color darkBlue = new Color(25, 45, 85);
+    private final Color lightBlue = new Color(242, 246, 252);
+    private final Color blue = new Color(45, 100, 185);
+    private final Color green = new Color(35, 155, 105);
+    private final Color red = new Color(210, 70, 70);
+    private final Color gray = new Color(105, 115, 130);
+    private final Color textColor = new Color(45, 55, 75);
+
     public BorrowReturnPanel(CardLayout layout, JPanel main) {
-    
 
         setLayout(new BorderLayout());
+        setBackground(lightBlue);
 
-        JLabel title = new JLabel(
-                "Borrowing, Returns & Overdue Records",
-                SwingConstants.CENTER
-        );
+        // ===== MAIN HEADER =====
 
-        title.setFont(new Font("Arial", Font.BOLD, 22));
-        title.setBorder(BorderFactory.createEmptyBorder(15, 5, 15, 5));
+        JPanel header = new JPanel(new BorderLayout());
+        header.setBackground(darkBlue);
+        header.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
 
-        JButton backButton = new JButton("Back to Dashboard");
-        backButton.addActionListener(e ->
-                layout.show(main, "DASHBOARD")
-        );
+        JPanel titlePanel = new JPanel();
+        titlePanel.setLayout(new BoxLayout(titlePanel, BoxLayout.Y_AXIS));
+        titlePanel.setOpaque(false);
 
-        JPanel topPanel = new JPanel(new BorderLayout());
-        topPanel.add(backButton, BorderLayout.WEST);
-        topPanel.add(title, BorderLayout.CENTER);
+        JLabel title = new JLabel("BORROWING & RETURNS");
+        title.setFont(new Font("Arial", Font.BOLD, 27));
+        title.setForeground(Color.WHITE);
 
-        add(topPanel, BorderLayout.NORTH);
+        JLabel subtitle = new JLabel(
+                "Manage borrowing, returns and overdue library records");
+        subtitle.setFont(new Font("Arial", Font.PLAIN, 14));
+        subtitle.setForeground(new Color(205, 220, 240));
+
+        titlePanel.add(title);
+        titlePanel.add(Box.createVerticalStrut(7));
+        titlePanel.add(subtitle);
+
+        JButton backButton = createButton(
+                "Back to Dashboard", gray);
+
+        backButton.addActionListener(e -> layout.show(main, "DASHBOARD"));
+
+        header.add(titlePanel, BorderLayout.WEST);
+        header.add(backButton, BorderLayout.EAST);
+
+        add(header, BorderLayout.NORTH);
+
+        // ===== TABS =====
 
         tabs = new JTabbedPane();
+        tabs.setFont(new Font("Arial", Font.BOLD, 14));
+        tabs.setBackground(lightBlue);
+        tabs.setForeground(darkBlue);
+        tabs.setBorder(BorderFactory.createEmptyBorder(10, 15, 5, 15));
 
         tabs.addTab("Borrowing", createBorrowingPanel());
         tabs.addTab("Returns", createReturnsPanel());
@@ -65,55 +99,237 @@ public class BorrowReturnPanel extends JPanel {
         }
     }
 
+    // ===== DESIGN HELPERS =====
+
+    private JPanel createCard(String title) {
+
+        RoundedPanel card = new RoundedPanel(Color.WHITE, 15);
+        card.setLayout(new BorderLayout(10, 15));
+
+        card.setBorder(BorderFactory.createEmptyBorder(
+                20, 22, 20, 22));
+
+        JLabel heading = new JLabel(title);
+        heading.setFont(new Font("Arial", Font.BOLD, 19));
+        heading.setForeground(darkBlue);
+
+        card.add(heading, BorderLayout.NORTH);
+
+        return card;
+    }
+
+    private JLabel createLabel(String text) {
+
+        JLabel label = new JLabel(text);
+        label.setFont(new Font("Arial", Font.BOLD, 13));
+        label.setForeground(textColor);
+
+        return label;
+    }
+
+    private void styleField(JTextField field) {
+
+        field.setFont(new Font("Arial", Font.PLAIN, 14));
+        field.setForeground(textColor);
+        field.setBackground(Color.WHITE);
+
+        field.setPreferredSize(new Dimension(200, 40));
+
+        field.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(
+                        new Color(210, 218, 230), 1),
+                BorderFactory.createEmptyBorder(8, 12, 8, 12)));
+    }
+
+    private JButton createButton(String text, Color color) {
+
+        JButton button = new JButton(text);
+
+        button.setFont(new Font("Arial", Font.BOLD, 13));
+        button.setForeground(Color.WHITE);
+        button.setBackground(color);
+
+        button.setFocusPainted(false);
+        button.setBorderPainted(false);
+        button.setOpaque(true);
+
+        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        button.setPreferredSize(new Dimension(155, 42));
+
+        button.addMouseListener(new MouseAdapter() {
+
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                button.setBackground(color.darker());
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                button.setBackground(color);
+            }
+        });
+
+        return button;
+    }
+
+    private void styleTable(JTable table) {
+
+        table.setFont(new Font("Arial", Font.PLAIN, 13));
+        table.setRowHeight(38);
+
+        table.setShowGrid(true);
+        table.setGridColor(new Color(225, 230, 238));
+
+        table.setSelectionBackground(
+                new Color(215, 230, 250));
+
+        table.setSelectionForeground(darkBlue);
+
+        table.setFillsViewportHeight(true);
+
+        table.getTableHeader().setFont(
+                new Font("Arial", Font.BOLD, 13));
+
+        table.getTableHeader().setBackground(darkBlue);
+        table.getTableHeader().setForeground(Color.WHITE);
+        table.getTableHeader().setPreferredSize(
+                new Dimension(0, 42));
+
+        table.getTableHeader().setReorderingAllowed(false);
+
+        DefaultTableCellRenderer renderer = new DefaultTableCellRenderer() {
+
+            @Override
+            public Component getTableCellRendererComponent(
+                    JTable table, Object value,
+                    boolean selected, boolean focused,
+                    int row, int column) {
+
+                Component c = super.getTableCellRendererComponent(
+                        table, value, selected, focused, row, column);
+
+                if (!selected) {
+                    c.setBackground(
+                            row % 2 == 0
+                                    ? Color.WHITE
+                                    : new Color(245, 248, 252));
+                    c.setForeground(textColor);
+                }
+
+                setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
+
+                return c;
+            }
+        };
+
+        for (int i = 0; i < table.getColumnCount(); i++) {
+            table.getColumnModel().getColumn(i)
+                    .setCellRenderer(renderer);
+        }
+    }
+
+    private JScrollPane createTableScroll(JTable table) {
+
+        styleTable(table);
+
+        JScrollPane scroll = new JScrollPane(table);
+        scroll.setBorder(BorderFactory.createLineBorder(
+                new Color(220, 226, 235)));
+
+        scroll.getViewport().setBackground(Color.WHITE);
+
+        return scroll;
+    }
+
+    private JPanel createContentPanel() {
+
+        JPanel panel = new JPanel(new BorderLayout(0, 18));
+        panel.setBackground(lightBlue);
+
+        panel.setBorder(BorderFactory.createEmptyBorder(
+                20, 22, 20, 22));
+
+        return panel;
+    }
+
     // ================= BORROWING =================
 
     private JPanel createBorrowingPanel() {
 
-        JPanel panel = new JPanel(new BorderLayout(10, 10));
-        JPanel form = new JPanel(new GridLayout(5, 2, 10, 10));
+        JPanel panel = createContentPanel();
 
-        form.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
+        JPanel formCard = createCard("Borrowing Information");
 
         borrowerIdField = new JTextField();
         bookIdField = new JTextField();
         borrowDateField = new JTextField(LocalDate.now().toString());
         dueDateField = new JTextField();
 
-        form.add(new JLabel("Borrower ID:"));
-        form.add(borrowerIdField);
+        styleField(borrowerIdField);
+        styleField(bookIdField);
+        styleField(borrowDateField);
+        styleField(dueDateField);
 
-        form.add(new JLabel("Book ID:"));
-        form.add(bookIdField);
+        JPanel fields = new JPanel(new GridLayout(4, 2, 20, 15));
+        fields.setOpaque(false);
 
-        form.add(new JLabel("Borrow Date (YYYY-MM-DD):"));
-        form.add(borrowDateField);
+        fields.add(createLabel("Borrower ID"));
+        fields.add(borrowerIdField);
 
-        form.add(new JLabel("Due Date (YYYY-MM-DD):"));
-        form.add(dueDateField);
+        fields.add(createLabel("Book ID"));
+        fields.add(bookIdField);
 
-        JButton borrowButton = new JButton("Borrow Book");
-        JButton refreshButton = new JButton("Refresh Records");
+        fields.add(createLabel("Borrow Date (YYYY-MM-DD)"));
+        fields.add(borrowDateField);
 
-        form.add(borrowButton);
-        form.add(refreshButton);
+        fields.add(createLabel("Due Date (YYYY-MM-DD)"));
+        fields.add(dueDateField);
+
+        JButton borrowButton = createButton(
+                "+ Borrow Book", green);
+
+        JButton refreshButton = createButton(
+                "Refresh Records", blue);
+
+        JPanel buttons = new JPanel(new FlowLayout(
+                FlowLayout.LEFT, 10, 5));
+        buttons.setOpaque(false);
+
+        buttons.add(borrowButton);
+        buttons.add(refreshButton);
+
+        JPanel formContent = new JPanel(new BorderLayout(0, 18));
+        formContent.setOpaque(false);
+
+        formContent.add(fields, BorderLayout.CENTER);
+        formContent.add(buttons, BorderLayout.SOUTH);
+
+        formCard.add(formContent, BorderLayout.CENTER);
+
+        // TABLE
 
         borrowingModel = new DefaultTableModel(
-                new String[]{
-                    "Borrowing ID",
-                    "Borrower",
-                    "Book",
-                    "Borrow Date",
-                    "Due Date",
-                    "Status"
-                }, 0
-        );
+                new String[] {
+                        "Borrowing ID",
+                        "Borrower",
+                        "Book",
+                        "Borrow Date",
+                        "Due Date",
+                        "Status"
+                }, 0);
 
         borrowingTable = new JTable(borrowingModel);
 
-        panel.add(form, BorderLayout.NORTH);
-        panel.add(new JScrollPane(borrowingTable), BorderLayout.CENTER);
+        JPanel tableCard = createCard("Borrowing Records");
+        tableCard.add(
+                createTableScroll(borrowingTable),
+                BorderLayout.CENTER);
+
+        panel.add(formCard, BorderLayout.NORTH);
+        panel.add(tableCard, BorderLayout.CENTER);
 
         borrowButton.addActionListener(e -> borrowBook());
+
         refreshButton.addActionListener(e -> loadBorrowingRecords());
 
         return panel;
@@ -122,16 +338,21 @@ public class BorrowReturnPanel extends JPanel {
     private void borrowBook() {
 
         try {
-            int borrowerId = Integer.parseInt(borrowerIdField.getText().trim());
-            int bookId = Integer.parseInt(bookIdField.getText().trim());
+            int borrowerId = Integer.parseInt(
+                    borrowerIdField.getText().trim());
 
-            Date borrowDate = Date.valueOf(borrowDateField.getText().trim());
-            Date dueDate = Date.valueOf(dueDateField.getText().trim());
+            int bookId = Integer.parseInt(
+                    bookIdField.getText().trim());
+
+            Date borrowDate = Date.valueOf(
+                    borrowDateField.getText().trim());
+
+            Date dueDate = Date.valueOf(
+                    dueDateField.getText().trim());
 
             if (dueDate.before(borrowDate)) {
                 throw new IllegalArgumentException(
-                        "Due date cannot be earlier than borrow date."
-                );
+                        "Due date cannot be earlier than borrow date.");
             }
 
             try (Connection conn = DBConnection.getConnection()) {
@@ -139,61 +360,70 @@ public class BorrowReturnPanel extends JPanel {
                 conn.setAutoCommit(false);
 
                 try {
-                    String checkSql =
-                            "SELECT available_quantity FROM books WHERE book_id = ? FOR UPDATE";
+
+                    String checkSql = "SELECT available_quantity FROM books WHERE book_id = ? FOR UPDATE";
 
                     try (PreparedStatement check = conn.prepareStatement(checkSql)) {
+
                         check.setInt(1, bookId);
 
                         try (ResultSet rs = check.executeQuery()) {
+
                             if (!rs.next()) {
-                                throw new IllegalArgumentException("Book ID not found.");
+                                throw new IllegalArgumentException(
+                                        "Book ID not found.");
                             }
 
                             if (rs.getInt("available_quantity") <= 0) {
-                                throw new IllegalArgumentException("This book is not available.");
+                                throw new IllegalArgumentException(
+                                        "This book is not available.");
                             }
                         }
                     }
 
-                    String borrowerSql =
-                            "SELECT borrower_id FROM borrowers WHERE borrower_id = ?";
+                    String borrowerSql = "SELECT borrower_id FROM borrowers WHERE borrower_id = ?";
 
                     try (PreparedStatement check = conn.prepareStatement(borrowerSql)) {
+
                         check.setInt(1, borrowerId);
 
                         try (ResultSet rs = check.executeQuery()) {
+
                             if (!rs.next()) {
-                                throw new IllegalArgumentException("Borrower ID not found.");
+                                throw new IllegalArgumentException(
+                                        "Borrower ID not found.");
                             }
                         }
                     }
 
-                    String insertSql =
-                            "INSERT INTO borrowing "
+                    String insertSql = "INSERT INTO borrowing "
                             + "(borrower_id, book_id, borrow_date, due_date, status) "
                             + "VALUES (?, ?, ?, ?, 'Borrowed')";
 
                     try (PreparedStatement pst = conn.prepareStatement(insertSql)) {
+
                         pst.setInt(1, borrowerId);
                         pst.setInt(2, bookId);
                         pst.setDate(3, borrowDate);
                         pst.setDate(4, dueDate);
+
                         pst.executeUpdate();
                     }
 
-                    String updateSql =
-                            "UPDATE books SET available_quantity = available_quantity - 1 "
+                    String updateSql = "UPDATE books SET available_quantity = available_quantity - 1 "
                             + "WHERE book_id = ?";
 
                     try (PreparedStatement pst = conn.prepareStatement(updateSql)) {
+
                         pst.setInt(1, bookId);
                         pst.executeUpdate();
                     }
 
                     conn.commit();
 
-                    JOptionPane.showMessageDialog(this, "Book borrowed successfully!");
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Book borrowed successfully!");
 
                     borrowerIdField.setText("");
                     bookIdField.setText("");
@@ -203,18 +433,26 @@ public class BorrowReturnPanel extends JPanel {
                     refreshAllTables();
 
                 } catch (SQLException | IllegalArgumentException ex) {
+
                     conn.rollback();
                     throw ex;
                 }
             }
 
         } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(this,
+
+            JOptionPane.showMessageDialog(
+                    this,
                     "Borrower ID and Book ID must be numbers.");
+
         } catch (IllegalArgumentException ex) {
+
             JOptionPane.showMessageDialog(this, ex.getMessage());
+
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this,
+
+            JOptionPane.showMessageDialog(
+                    this,
                     "Database error: " + ex.getMessage());
         }
     }
@@ -223,8 +461,7 @@ public class BorrowReturnPanel extends JPanel {
 
         borrowingModel.setRowCount(0);
 
-        String sql =
-                "SELECT b.borrowing_id, br.full_name, bk.title, "
+        String sql = "SELECT b.borrowing_id, br.full_name, bk.title, "
                 + "b.borrow_date, b.due_date, b.status "
                 + "FROM borrowing b "
                 + "JOIN borrowers br ON b.borrower_id = br.borrower_id "
@@ -232,22 +469,25 @@ public class BorrowReturnPanel extends JPanel {
                 + "ORDER BY b.borrowing_id DESC";
 
         try (Connection conn = DBConnection.getConnection();
-             Statement st = conn.createStatement();
-             ResultSet rs = st.executeQuery(sql)) {
+                Statement st = conn.createStatement();
+                ResultSet rs = st.executeQuery(sql)) {
 
             while (rs.next()) {
-                borrowingModel.addRow(new Object[]{
-                    rs.getInt("borrowing_id"),
-                    rs.getString("full_name"),
-                    rs.getString("title"),
-                    rs.getDate("borrow_date"),
-                    rs.getDate("due_date"),
-                    rs.getString("status")
+
+                borrowingModel.addRow(new Object[] {
+                        rs.getInt("borrowing_id"),
+                        rs.getString("full_name"),
+                        rs.getString("title"),
+                        rs.getDate("borrow_date"),
+                        rs.getDate("due_date"),
+                        rs.getString("status")
                 });
             }
 
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this,
+
+            JOptionPane.showMessageDialog(
+                    this,
                     "Unable to load borrowing records: " + ex.getMessage());
         }
     }
@@ -256,41 +496,69 @@ public class BorrowReturnPanel extends JPanel {
 
     private JPanel createReturnsPanel() {
 
-        JPanel panel = new JPanel(new BorderLayout(10, 10));
-        JPanel form = new JPanel(new GridLayout(3, 2, 10, 10));
+        JPanel panel = createContentPanel();
 
-        form.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        JPanel formCard = createCard("Return Book Information");
 
         returnBorrowingIdField = new JTextField();
         remarksField = new JTextField();
 
-        form.add(new JLabel("Borrowing ID:"));
-        form.add(returnBorrowingIdField);
+        styleField(returnBorrowingIdField);
+        styleField(remarksField);
 
-        form.add(new JLabel("Remarks:"));
-        form.add(remarksField);
+        JPanel fields = new JPanel(new GridLayout(2, 2, 20, 15));
+        fields.setOpaque(false);
 
-        JButton returnButton = new JButton("Return Book");
-        JButton refreshButton = new JButton("Refresh Records");
+        fields.add(createLabel("Borrowing ID"));
+        fields.add(returnBorrowingIdField);
 
-        form.add(returnButton);
-        form.add(refreshButton);
+        fields.add(createLabel("Remarks"));
+        fields.add(remarksField);
+
+        JButton returnButton = createButton(
+                "Return Book", green);
+
+        JButton refreshButton = createButton(
+                "Refresh Records", blue);
+
+        JPanel buttons = new JPanel(new FlowLayout(
+                FlowLayout.LEFT, 10, 5));
+        buttons.setOpaque(false);
+
+        buttons.add(returnButton);
+        buttons.add(refreshButton);
+
+        JPanel formContent = new JPanel(new BorderLayout(0, 18));
+        formContent.setOpaque(false);
+
+        formContent.add(fields, BorderLayout.CENTER);
+        formContent.add(buttons, BorderLayout.SOUTH);
+
+        formCard.add(formContent, BorderLayout.CENTER);
+
+        // TABLE
 
         returnsModel = new DefaultTableModel(
-                new String[]{
-                    "Return ID",
-                    "Borrowing ID",
-                    "Return Date",
-                    "Remarks"
-                }, 0
-        );
+                new String[] {
+                        "Return ID",
+                        "Borrowing ID",
+                        "Return Date",
+                        "Remarks"
+                }, 0);
 
         returnsTable = new JTable(returnsModel);
 
-        panel.add(form, BorderLayout.NORTH);
-        panel.add(new JScrollPane(returnsTable), BorderLayout.CENTER);
+        JPanel tableCard = createCard("Return Records");
+
+        tableCard.add(
+                createTableScroll(returnsTable),
+                BorderLayout.CENTER);
+
+        panel.add(formCard, BorderLayout.NORTH);
+        panel.add(tableCard, BorderLayout.CENTER);
 
         returnButton.addActionListener(e -> returnBook());
+
         refreshButton.addActionListener(e -> loadReturnsRecords());
 
         return panel;
@@ -299,8 +567,9 @@ public class BorrowReturnPanel extends JPanel {
     private void returnBook() {
 
         try {
-            int borrowingId =
-                    Integer.parseInt(returnBorrowingIdField.getText().trim());
+
+            int borrowingId = Integer.parseInt(
+                    returnBorrowingIdField.getText().trim());
 
             String remarks = remarksField.getText().trim();
 
@@ -309,22 +578,26 @@ public class BorrowReturnPanel extends JPanel {
                 conn.setAutoCommit(false);
 
                 try {
+
                     int bookId;
 
-                    String checkSql =
-                            "SELECT book_id, status FROM borrowing "
+                    String checkSql = "SELECT book_id, status FROM borrowing "
                             + "WHERE borrowing_id = ? FOR UPDATE";
 
                     try (PreparedStatement check = conn.prepareStatement(checkSql)) {
+
                         check.setInt(1, borrowingId);
 
                         try (ResultSet rs = check.executeQuery()) {
+
                             if (!rs.next()) {
                                 throw new IllegalArgumentException(
                                         "Borrowing record not found.");
                             }
 
-                            if ("Returned".equalsIgnoreCase(rs.getString("status"))) {
+                            if ("Returned".equalsIgnoreCase(
+                                    rs.getString("status"))) {
+
                                 throw new IllegalArgumentException(
                                         "This book has already been returned.");
                             }
@@ -333,38 +606,40 @@ public class BorrowReturnPanel extends JPanel {
                         }
                     }
 
-                    String insertSql =
-                            "INSERT INTO returns "
+                    String insertSql = "INSERT INTO returns "
                             + "(borrowing_id, return_date, remarks) "
                             + "VALUES (?, CURDATE(), ?)";
 
                     try (PreparedStatement pst = conn.prepareStatement(insertSql)) {
+
                         pst.setInt(1, borrowingId);
                         pst.setString(2, remarks);
                         pst.executeUpdate();
                     }
 
-                    String updateBorrowing =
-                            "UPDATE borrowing SET status = 'Returned' "
+                    String updateBorrowing = "UPDATE borrowing SET status = 'Returned' "
                             + "WHERE borrowing_id = ?";
 
                     try (PreparedStatement pst = conn.prepareStatement(updateBorrowing)) {
+
                         pst.setInt(1, borrowingId);
                         pst.executeUpdate();
                     }
 
-                    String updateBook =
-                            "UPDATE books SET available_quantity = available_quantity + 1 "
+                    String updateBook = "UPDATE books SET available_quantity = available_quantity + 1 "
                             + "WHERE book_id = ?";
 
                     try (PreparedStatement pst = conn.prepareStatement(updateBook)) {
+
                         pst.setInt(1, bookId);
                         pst.executeUpdate();
                     }
 
                     conn.commit();
 
-                    JOptionPane.showMessageDialog(this, "Book returned successfully!");
+                    JOptionPane.showMessageDialog(
+                            this,
+                            "Book returned successfully!");
 
                     returnBorrowingIdField.setText("");
                     remarksField.setText("");
@@ -372,18 +647,26 @@ public class BorrowReturnPanel extends JPanel {
                     refreshAllTables();
 
                 } catch (SQLException | IllegalArgumentException ex) {
+
                     conn.rollback();
                     throw ex;
                 }
             }
 
         } catch (NumberFormatException ex) {
-            JOptionPane.showMessageDialog(this,
+
+            JOptionPane.showMessageDialog(
+                    this,
                     "Borrowing ID must be a number.");
+
         } catch (IllegalArgumentException ex) {
+
             JOptionPane.showMessageDialog(this, ex.getMessage());
+
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this,
+
+            JOptionPane.showMessageDialog(
+                    this,
                     "Return error: " + ex.getMessage());
         }
     }
@@ -392,26 +675,28 @@ public class BorrowReturnPanel extends JPanel {
 
         returnsModel.setRowCount(0);
 
-        String sql =
-                "SELECT r.return_id, r.borrowing_id, r.return_date, r.remarks "
+        String sql = "SELECT r.return_id, r.borrowing_id, r.return_date, r.remarks "
                 + "FROM returns r "
                 + "ORDER BY r.return_id DESC";
 
         try (Connection conn = DBConnection.getConnection();
-             Statement st = conn.createStatement();
-             ResultSet rs = st.executeQuery(sql)) {
+                Statement st = conn.createStatement();
+                ResultSet rs = st.executeQuery(sql)) {
 
             while (rs.next()) {
-                returnsModel.addRow(new Object[]{
-                    rs.getInt("return_id"),
-                    rs.getInt("borrowing_id"),
-                    rs.getDate("return_date"),
-                    rs.getString("remarks")
+
+                returnsModel.addRow(new Object[] {
+                        rs.getInt("return_id"),
+                        rs.getInt("borrowing_id"),
+                        rs.getDate("return_date"),
+                        rs.getString("remarks")
                 });
             }
 
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this,
+
+            JOptionPane.showMessageDialog(
+                    this,
                     "Unable to load return records: " + ex.getMessage());
         }
     }
@@ -420,27 +705,53 @@ public class BorrowReturnPanel extends JPanel {
 
     private JPanel createOverduePanel() {
 
-        JPanel panel = new JPanel(new BorderLayout());
+        JPanel panel = createContentPanel();
+
+        JPanel tableCard = createCard("Overdue Book Records");
 
         overdueModel = new DefaultTableModel(
-                new String[]{
-                    "Overdue ID",
-                    "Borrowing ID",
-                    "Borrower",
-                    "Book",
-                    "Due Date",
-                    "Overdue Days",
-                    "Penalty Amount"
-                }, 0
-        );
+                new String[] {
+                        "Overdue ID",
+                        "Borrowing ID",
+                        "Borrower",
+                        "Book",
+                        "Due Date",
+                        "Overdue Days",
+                        "Penalty Amount"
+                }, 0);
 
         overdueTable = new JTable(overdueModel);
 
-        JButton refreshButton = new JButton("Refresh Overdue Records");
-        refreshButton.addActionListener(e -> loadOverdueRecords());
+        JButton refreshButton = createButton(
+                "Refresh Overdue Records", blue);
 
-        panel.add(refreshButton, BorderLayout.NORTH);
-        panel.add(new JScrollPane(overdueTable), BorderLayout.CENTER);
+        JPanel buttonPanel = new JPanel(
+                new FlowLayout(FlowLayout.RIGHT));
+        buttonPanel.setOpaque(false);
+
+        buttonPanel.add(refreshButton);
+
+        JPanel top = new JPanel(new BorderLayout());
+        top.setOpaque(false);
+
+        JLabel description = new JLabel(
+                "Monitor books that have passed their due dates.");
+
+        description.setFont(new Font("Arial", Font.PLAIN, 13));
+        description.setForeground(gray);
+
+        top.add(description, BorderLayout.WEST);
+        top.add(buttonPanel, BorderLayout.EAST);
+
+        tableCard.add(top, BorderLayout.NORTH);
+
+        tableCard.add(
+                createTableScroll(overdueTable),
+                BorderLayout.CENTER);
+
+        panel.add(tableCard, BorderLayout.CENTER);
+
+        refreshButton.addActionListener(e -> loadOverdueRecords());
 
         return panel;
     }
@@ -449,8 +760,7 @@ public class BorrowReturnPanel extends JPanel {
 
         overdueModel.setRowCount(0);
 
-        String sql =
-                "SELECT o.overdue_id, o.borrowing_id, "
+        String sql = "SELECT o.overdue_id, o.borrowing_id, "
                 + "br.full_name, bk.title, b.due_date, "
                 + "o.overdue_days, o.penalty_amount "
                 + "FROM overdue_records o "
@@ -460,23 +770,26 @@ public class BorrowReturnPanel extends JPanel {
                 + "ORDER BY o.overdue_days DESC";
 
         try (Connection conn = DBConnection.getConnection();
-             Statement st = conn.createStatement();
-             ResultSet rs = st.executeQuery(sql)) {
+                Statement st = conn.createStatement();
+                ResultSet rs = st.executeQuery(sql)) {
 
             while (rs.next()) {
-                overdueModel.addRow(new Object[]{
-                    rs.getInt("overdue_id"),
-                    rs.getInt("borrowing_id"),
-                    rs.getString("full_name"),
-                    rs.getString("title"),
-                    rs.getDate("due_date"),
-                    rs.getInt("overdue_days"),
-                    rs.getBigDecimal("penalty_amount")
+
+                overdueModel.addRow(new Object[] {
+                        rs.getInt("overdue_id"),
+                        rs.getInt("borrowing_id"),
+                        rs.getString("full_name"),
+                        rs.getString("title"),
+                        rs.getDate("due_date"),
+                        rs.getInt("overdue_days"),
+                        rs.getBigDecimal("penalty_amount")
                 });
             }
 
         } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(this,
+
+            JOptionPane.showMessageDialog(
+                    this,
                     "Unable to load overdue records: " + ex.getMessage());
         }
     }
@@ -484,8 +797,51 @@ public class BorrowReturnPanel extends JPanel {
     // ================= REFRESH ALL =================
 
     private void refreshAllTables() {
+
         loadBorrowingRecords();
         loadReturnsRecords();
         loadOverdueRecords();
+    }
+
+    // ================= ROUNDED PANEL =================
+
+    private class RoundedPanel extends JPanel {
+
+        private Color backgroundColor;
+        private int radius;
+
+        public RoundedPanel(Color color, int radius) {
+
+            this.backgroundColor = color;
+            this.radius = radius;
+
+            setOpaque(false);
+        }
+
+        @Override
+        protected void paintComponent(Graphics g) {
+
+            Graphics2D g2 = (Graphics2D) g.create();
+
+            g2.setRenderingHint(
+                    RenderingHints.KEY_ANTIALIASING,
+                    RenderingHints.VALUE_ANTIALIAS_ON);
+
+            g2.setColor(backgroundColor);
+
+            g2.fillRoundRect(
+                    0, 0, getWidth(), getHeight(),
+                    radius, radius);
+
+            g2.setColor(new Color(225, 231, 240));
+
+            g2.drawRoundRect(
+                    0, 0, getWidth() - 1, getHeight() - 1,
+                    radius, radius);
+
+            g2.dispose();
+
+            super.paintComponent(g);
+        }
     }
 }
