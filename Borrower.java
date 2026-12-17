@@ -27,13 +27,16 @@
             JTextField searchField = new JTextField(20);
             JComboBox<String> statusBox;
 
-             JButton registerBtn = new JButton("Register Student");
-             JButton searchBtn = new JButton("Search");      
-             JButton showAllBtn = new JButton("Show All");
-             JButton toggleStatusBtn = new JButton("Toggle Allowed / Blocked");
-             JButton deleteBtn = new JButton("Remove Student");
-             JButton backBtn = new JButton("Back to Dashboard");
+            class RoundedButton extends JButton {
 
+             RoundedButton registerBtn = new RoundedButton("Register Student", btblue, darkBlue);
+             RoundedButton searchBtn = new RoundedButton("Search", btblue, darkBlue);
+             RoundedButton showAllBtn = new RoundedButton("Show All", darkBlue, btblue);
+             RoundedButton toggleStatusBtn = new RoundedButton("Toggle Allowed / Blocked", btblue, darkBlue);
+             RoundedButton deleteBtn = new RoundedButton("Remove Student", new Color(180, 40, 40), new Color(120, 20, 20));
+             RoundedButton backBtn = new RoundedButton("Back to Dashboard", darkBlue, btblue);
+            }
+            
              DefaultTableModel tableModel;
              JTable borrowerTable;
 
@@ -49,7 +52,6 @@
                 title.setFont(new Font("Times New Roman", Font.BOLD, 25));
                 title.setForeground(darkBlue);
 
-                styleButton(backBtn, darkBlue);
                 topHeader.add(title, BorderLayout.WEST);
                 topHeader.add(backBtn, BorderLayout.EAST);
 
@@ -92,8 +94,6 @@
 
                  JPanel searchPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
                  searchPanel.setBackground(lightBlue);
-                 styleButton(searchBtn, btblue);
-                 styleButton(showAllBtn, darkBlue);
 
                  searchPanel.add(new JLabel("Search Name or ID:"));
                  searchPanel.add(searchField);
@@ -112,10 +112,8 @@
                  JScrollPane scrollPane = new JScrollPane(borrowerTable);
                  centerPanel.add(scrollPane, BorderLayout.CENTER);
 
-                 JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+                 JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
                  bottomPanel.setBackground(lightBlue);
-                 styleButton(toggleStatusBtn, btblue);
-                 styleButton(deleteBtn, new Color(180, 40, 40));
 
                  bottomPanel.add(toggleStatusBtn);
                  bottomPanel.add(deleteBtn);
