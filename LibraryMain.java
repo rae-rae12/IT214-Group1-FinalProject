@@ -465,9 +465,10 @@ JButton overdue = new JButton("Overdue");
         layout.show(main, "LOGIN");
     });
 
-    books.addActionListener(e -> {
-        Books book = new Books();
-        book.setVisible(true);
+        books.addActionListener(e -> {
+        Books book = new Books(layout, main);
+        main.add(book, "BOOKS");
+        layout.show(main, "BOOKS");
     });
 
     borrowers.addActionListener(e -> {
