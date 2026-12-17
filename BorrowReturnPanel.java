@@ -1,13 +1,10 @@
-
 import java.awt.*;
-import java.awt.event.*;
-import java.awt.geom.*;
 import java.sql.*;
 import java.time.LocalDate;
 import javax.swing.*;
-import javax.swing.border.*;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.border.*;
 
 public class BorrowReturnPanel extends JPanel {
 
@@ -30,59 +27,51 @@ public class BorrowReturnPanel extends JPanel {
     private JTabbedPane tabs;
 
     // COLORS
-    private final Color darkBlue = new Color(25, 45, 85);
-    private final Color lightBlue = new Color(242, 246, 252);
-    private final Color blue = new Color(45, 100, 185);
-    private final Color green = new Color(35, 155, 105);
+    private final Color darkBlue = new Color(20, 40, 75);
+    private final Color lightBlue = new Color(240, 245, 250);
+    private final Color blue = new Color(37, 99, 180);
+    private final Color green = new Color(35, 145, 100);
     private final Color red = new Color(210, 70, 70);
     private final Color gray = new Color(105, 115, 130);
     private final Color textColor = new Color(45, 55, 75);
 
     public BorrowReturnPanel(CardLayout layout, JPanel main) {
 
-        setLayout(new BorderLayout());
+        setLayout(new BorderLayout(15, 15));
         setBackground(lightBlue);
+        setBorder(BorderFactory.createEmptyBorder(20, 25, 20, 25));
 
         // ===== MAIN HEADER =====
 
-        JPanel header = new JPanel(new BorderLayout());
-        header.setBackground(darkBlue);
-        header.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
+        JPanel headerPanel = new JPanel(new BorderLayout());
+        headerPanel.setBackground(lightBlue);
+        headerPanel.setBorder(
+                BorderFactory.createEmptyBorder(5, 5, 15, 5));
 
-        JPanel titlePanel = new JPanel();
-        titlePanel.setLayout(new BoxLayout(titlePanel, BoxLayout.Y_AXIS));
-        titlePanel.setOpaque(false);
+        JLabel title = new JLabel(
+                "Borrowing, Returns & Overdue Records");
 
-        JLabel title = new JLabel("BORROWING & RETURNS");
-        title.setFont(new Font("Arial", Font.BOLD, 27));
-        title.setForeground(Color.WHITE);
+        title.setFont(new Font("Arial", Font.BOLD, 25));
+        title.setForeground(darkBlue);
 
-        JLabel subtitle = new JLabel(
-                "Manage borrowing, returns and overdue library records");
-        subtitle.setFont(new Font("Arial", Font.PLAIN, 14));
-        subtitle.setForeground(new Color(205, 220, 240));
+        JButton backButton = createRoundedButton(
+                "Back to Dashboard", darkBlue, new Color(40, 65, 110));
 
-        titlePanel.add(title);
-        titlePanel.add(Box.createVerticalStrut(7));
-        titlePanel.add(subtitle);
-
-        JButton backButton = createButton(
-                "Back to Dashboard", gray);
+        backButton.setPreferredSize(new Dimension(210, 48));
 
         backButton.addActionListener(e -> layout.show(main, "DASHBOARD"));
 
-        header.add(titlePanel, BorderLayout.WEST);
-        header.add(backButton, BorderLayout.EAST);
+        headerPanel.add(title, BorderLayout.CENTER);
+        headerPanel.add(backButton, BorderLayout.EAST);
 
-        add(header, BorderLayout.NORTH);
+        add(headerPanel, BorderLayout.NORTH);
 
         // ===== TABS =====
 
         tabs = new JTabbedPane();
         tabs.setFont(new Font("Arial", Font.BOLD, 14));
-        tabs.setBackground(lightBlue);
         tabs.setForeground(darkBlue);
-        tabs.setBorder(BorderFactory.createEmptyBorder(10, 15, 5, 15));
+        tabs.setBackground(Color.WHITE);
 
         tabs.addTab("Borrowing", createBorrowingPanel());
         tabs.addTab("Returns", createReturnsPanel());
@@ -93,99 +82,74 @@ public class BorrowReturnPanel extends JPanel {
         refreshAllTables();
     }
 
-    public void showTab(int index) {
-        if (index >= 0 && index < tabs.getTabCount()) {
-            tabs.setSelectedIndex(index);
-        }
-    }
+    // ===== ROUNDED BUTTON =====
 
-    // ===== DESIGN HELPERS =====
+    private JButton createRoundedButton(
+            String text, Color normal, Color hover) {
 
-    private JPanel createCard(String title) {
+        JButton button = new JButton(text) {
 
-        RoundedPanel card = new RoundedPanel(Color.WHITE, 15);
-        card.setLayout(new BorderLayout(10, 15));
+            @Override
+            protected void paintComponent(Graphics g) {
 
-        card.setBorder(BorderFactory.createEmptyBorder(
-                20, 22, 20, 22));
+                Graphics2D g2 = (Graphics2D) g.create();
 
-        JLabel heading = new JLabel(title);
-        heading.setFont(new Font("Arial", Font.BOLD, 19));
-        heading.setForeground(darkBlue);
+                g2.setRenderingHint(
+                        RenderingHints.KEY_ANTIALIASING,
+                        RenderingHints.VALUE_ANTIALIAS_ON);
 
-        card.add(heading, BorderLayout.NORTH);
+                g2.setColor(
+                        getModel().isRollover() ? hover : normal);
 
-        return card;
-    }
+                g2.fillRoundRect(
+                        0, 0, getWidth(), getHeight(), 22, 22);
 
-    private JLabel createLabel(String text) {
+                g2.dispose();
 
-        JLabel label = new JLabel(text);
-        label.setFont(new Font("Arial", Font.BOLD, 13));
-        label.setForeground(textColor);
+                super.paintComponent(g);
+            }
+        };
 
-        return label;
-    }
-
-    private void styleField(JTextField field) {
-
-        field.setFont(new Font("Arial", Font.PLAIN, 14));
-        field.setForeground(textColor);
-        field.setBackground(Color.WHITE);
-
-        field.setPreferredSize(new Dimension(200, 40));
-
-        field.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(
-                        new Color(210, 218, 230), 1),
-                BorderFactory.createEmptyBorder(8, 12, 8, 12)));
-    }
-
-    private JButton createButton(String text, Color color) {
-
-        JButton button = new JButton(text);
-
-        button.setFont(new Font("Arial", Font.BOLD, 13));
+        button.setFont(new Font("Arial", Font.BOLD, 15));
         button.setForeground(Color.WHITE);
-        button.setBackground(color);
-
         button.setFocusPainted(false);
         button.setBorderPainted(false);
-        button.setOpaque(true);
-
+        button.setContentAreaFilled(false);
+        button.setOpaque(false);
         button.setCursor(new Cursor(Cursor.HAND_CURSOR));
-        button.setPreferredSize(new Dimension(155, 42));
 
-        button.addMouseListener(new MouseAdapter() {
-
-            @Override
-            public void mouseEntered(MouseEvent e) {
-                button.setBackground(color.darker());
-            }
-
-            @Override
-            public void mouseExited(MouseEvent e) {
-                button.setBackground(color);
-            }
-        });
+        button.setBorder(
+                BorderFactory.createEmptyBorder(10, 20, 10, 20));
 
         return button;
     }
 
+    // ===== PANEL TITLE =====
+
+    private JLabel createSectionTitle(String text) {
+
+        JLabel label = new JLabel(text);
+        label.setFont(new Font("Arial", Font.BOLD, 19));
+        label.setForeground(darkBlue);
+        label.setBorder(
+                BorderFactory.createEmptyBorder(5, 5, 12, 5));
+
+        return label;
+    }
+
+    // ===== TABLE DESIGN =====
+
     private void styleTable(JTable table) {
 
         table.setFont(new Font("Arial", Font.PLAIN, 13));
-        table.setRowHeight(38);
-
-        table.setShowGrid(true);
-        table.setGridColor(new Color(225, 230, 238));
-
-        table.setSelectionBackground(
-                new Color(215, 230, 250));
-
+        table.setRowHeight(32);
+        table.setForeground(textColor);
+        table.setBackground(Color.WHITE);
+        table.setSelectionBackground(new Color(210, 225, 245));
         table.setSelectionForeground(darkBlue);
-
-        table.setFillsViewportHeight(true);
+        table.setGridColor(new Color(220, 228, 238));
+        table.setShowVerticalLines(false);
+        table.setShowHorizontalLines(true);
 
         table.getTableHeader().setFont(
                 new Font("Arial", Font.BOLD, 13));
@@ -193,34 +157,14 @@ public class BorrowReturnPanel extends JPanel {
         table.getTableHeader().setBackground(darkBlue);
         table.getTableHeader().setForeground(Color.WHITE);
         table.getTableHeader().setPreferredSize(
-                new Dimension(0, 42));
+                new Dimension(0, 38));
 
-        table.getTableHeader().setReorderingAllowed(false);
+        table.setFillsViewportHeight(true);
 
-        DefaultTableCellRenderer renderer = new DefaultTableCellRenderer() {
+        DefaultTableCellRenderer renderer = new DefaultTableCellRenderer();
 
-            @Override
-            public Component getTableCellRendererComponent(
-                    JTable table, Object value,
-                    boolean selected, boolean focused,
-                    int row, int column) {
-
-                Component c = super.getTableCellRendererComponent(
-                        table, value, selected, focused, row, column);
-
-                if (!selected) {
-                    c.setBackground(
-                            row % 2 == 0
-                                    ? Color.WHITE
-                                    : new Color(245, 248, 252));
-                    c.setForeground(textColor);
-                }
-
-                setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 10));
-
-                return c;
-            }
-        };
+        renderer.setBorder(
+                BorderFactory.createEmptyBorder(5, 10, 5, 10));
 
         for (int i = 0; i < table.getColumnCount(); i++) {
             table.getColumnModel().getColumn(i)
@@ -228,37 +172,44 @@ public class BorrowReturnPanel extends JPanel {
         }
     }
 
-    private JScrollPane createTableScroll(JTable table) {
+    // ===== FORM DESIGN =====
 
-        styleTable(table);
+    private JPanel createFormPanel(int rows) {
 
-        JScrollPane scroll = new JScrollPane(table);
-        scroll.setBorder(BorderFactory.createLineBorder(
-                new Color(220, 226, 235)));
+        JPanel form = new JPanel(new GridLayout(rows, 2, 15, 12));
 
-        scroll.getViewport().setBackground(Color.WHITE);
+        form.setBackground(Color.WHITE);
+        form.setBorder(
+                BorderFactory.createCompoundBorder(
+                        new LineBorder(
+                                new Color(220, 228, 238), 1, true),
+                        BorderFactory.createEmptyBorder(
+                                20, 20, 20, 20)));
 
-        return scroll;
+        return form;
     }
 
-    private JPanel createContentPanel() {
+    private void styleField(JTextField field) {
 
-        JPanel panel = new JPanel(new BorderLayout(0, 18));
-        panel.setBackground(lightBlue);
+        field.setFont(new Font("Arial", Font.PLAIN, 14));
+        field.setPreferredSize(new Dimension(180, 35));
 
-        panel.setBorder(BorderFactory.createEmptyBorder(
-                20, 22, 20, 22));
-
-        return panel;
+        field.setBorder(
+                BorderFactory.createCompoundBorder(
+                        new LineBorder(
+                                new Color(205, 215, 230), 1, true),
+                        BorderFactory.createEmptyBorder(5, 10, 5, 10)));
     }
 
     // ================= BORROWING =================
 
     private JPanel createBorrowingPanel() {
 
-        JPanel panel = createContentPanel();
+        JPanel panel = new JPanel(new BorderLayout(15, 15));
+        panel.setBackground(lightBlue);
+        panel.setBorder(BorderFactory.createEmptyBorder(15, 5, 5, 5));
 
-        JPanel formCard = createCard("Borrowing Information");
+        JPanel form = createFormPanel(5);
 
         borrowerIdField = new JTextField();
         bookIdField = new JTextField();
@@ -270,43 +221,26 @@ public class BorrowReturnPanel extends JPanel {
         styleField(borrowDateField);
         styleField(dueDateField);
 
-        JPanel fields = new JPanel(new GridLayout(4, 2, 20, 15));
-        fields.setOpaque(false);
+        form.add(new JLabel("Borrower ID:"));
+        form.add(borrowerIdField);
 
-        fields.add(createLabel("Borrower ID"));
-        fields.add(borrowerIdField);
+        form.add(new JLabel("Book ID:"));
+        form.add(bookIdField);
 
-        fields.add(createLabel("Book ID"));
-        fields.add(bookIdField);
+        form.add(new JLabel("Borrow Date (YYYY-MM-DD):"));
+        form.add(borrowDateField);
 
-        fields.add(createLabel("Borrow Date (YYYY-MM-DD)"));
-        fields.add(borrowDateField);
+        form.add(new JLabel("Due Date (YYYY-MM-DD):"));
+        form.add(dueDateField);
 
-        fields.add(createLabel("Due Date (YYYY-MM-DD)"));
-        fields.add(dueDateField);
+        JButton borrowButton = createRoundedButton(
+                "Borrow Book", green, new Color(45, 170, 120));
 
-        JButton borrowButton = createButton(
-                "+ Borrow Book", green);
+        JButton refreshButton = createRoundedButton(
+                "Refresh Records", blue, new Color(55, 120, 205));
 
-        JButton refreshButton = createButton(
-                "Refresh Records", blue);
-
-        JPanel buttons = new JPanel(new FlowLayout(
-                FlowLayout.LEFT, 10, 5));
-        buttons.setOpaque(false);
-
-        buttons.add(borrowButton);
-        buttons.add(refreshButton);
-
-        JPanel formContent = new JPanel(new BorderLayout(0, 18));
-        formContent.setOpaque(false);
-
-        formContent.add(fields, BorderLayout.CENTER);
-        formContent.add(buttons, BorderLayout.SOUTH);
-
-        formCard.add(formContent, BorderLayout.CENTER);
-
-        // TABLE
+        form.add(borrowButton);
+        form.add(refreshButton);
 
         borrowingModel = new DefaultTableModel(
                 new String[] {
@@ -319,17 +253,23 @@ public class BorrowReturnPanel extends JPanel {
                 }, 0);
 
         borrowingTable = new JTable(borrowingModel);
+        styleTable(borrowingTable);
 
-        JPanel tableCard = createCard("Borrowing Records");
-        tableCard.add(
-                createTableScroll(borrowingTable),
+        JPanel tablePanel = new JPanel(new BorderLayout(0, 10));
+        tablePanel.setBackground(lightBlue);
+
+        tablePanel.add(
+                createSectionTitle("Borrowing Records"),
+                BorderLayout.NORTH);
+
+        tablePanel.add(
+                new JScrollPane(borrowingTable),
                 BorderLayout.CENTER);
 
-        panel.add(formCard, BorderLayout.NORTH);
-        panel.add(tableCard, BorderLayout.CENTER);
+        panel.add(form, BorderLayout.NORTH);
+        panel.add(tablePanel, BorderLayout.CENTER);
 
         borrowButton.addActionListener(e -> borrowBook());
-
         refreshButton.addActionListener(e -> loadBorrowingRecords());
 
         return panel;
@@ -360,7 +300,6 @@ public class BorrowReturnPanel extends JPanel {
                 conn.setAutoCommit(false);
 
                 try {
-
                     String checkSql = "SELECT available_quantity FROM books WHERE book_id = ? FOR UPDATE";
 
                     try (PreparedStatement check = conn.prepareStatement(checkSql)) {
@@ -406,7 +345,6 @@ public class BorrowReturnPanel extends JPanel {
                         pst.setInt(2, bookId);
                         pst.setDate(3, borrowDate);
                         pst.setDate(4, dueDate);
-
                         pst.executeUpdate();
                     }
 
@@ -422,8 +360,7 @@ public class BorrowReturnPanel extends JPanel {
                     conn.commit();
 
                     JOptionPane.showMessageDialog(
-                            this,
-                            "Book borrowed successfully!");
+                            this, "Book borrowed successfully!");
 
                     borrowerIdField.setText("");
                     bookIdField.setText("");
@@ -442,8 +379,7 @@ public class BorrowReturnPanel extends JPanel {
         } catch (NumberFormatException ex) {
 
             JOptionPane.showMessageDialog(
-                    this,
-                    "Borrower ID and Book ID must be numbers.");
+                    this, "Borrower ID and Book ID must be numbers.");
 
         } catch (IllegalArgumentException ex) {
 
@@ -452,8 +388,7 @@ public class BorrowReturnPanel extends JPanel {
         } catch (SQLException ex) {
 
             JOptionPane.showMessageDialog(
-                    this,
-                    "Database error: " + ex.getMessage());
+                    this, "Database error: " + ex.getMessage());
         }
     }
 
@@ -496,9 +431,11 @@ public class BorrowReturnPanel extends JPanel {
 
     private JPanel createReturnsPanel() {
 
-        JPanel panel = createContentPanel();
+        JPanel panel = new JPanel(new BorderLayout(15, 15));
+        panel.setBackground(lightBlue);
+        panel.setBorder(BorderFactory.createEmptyBorder(15, 5, 5, 5));
 
-        JPanel formCard = createCard("Return Book Information");
+        JPanel form = createFormPanel(3);
 
         returnBorrowingIdField = new JTextField();
         remarksField = new JTextField();
@@ -506,37 +443,20 @@ public class BorrowReturnPanel extends JPanel {
         styleField(returnBorrowingIdField);
         styleField(remarksField);
 
-        JPanel fields = new JPanel(new GridLayout(2, 2, 20, 15));
-        fields.setOpaque(false);
+        form.add(new JLabel("Borrowing ID:"));
+        form.add(returnBorrowingIdField);
 
-        fields.add(createLabel("Borrowing ID"));
-        fields.add(returnBorrowingIdField);
+        form.add(new JLabel("Remarks:"));
+        form.add(remarksField);
 
-        fields.add(createLabel("Remarks"));
-        fields.add(remarksField);
+        JButton returnButton = createRoundedButton(
+                "Return Book", green, new Color(45, 170, 120));
 
-        JButton returnButton = createButton(
-                "Return Book", green);
+        JButton refreshButton = createRoundedButton(
+                "Refresh Records", blue, new Color(55, 120, 205));
 
-        JButton refreshButton = createButton(
-                "Refresh Records", blue);
-
-        JPanel buttons = new JPanel(new FlowLayout(
-                FlowLayout.LEFT, 10, 5));
-        buttons.setOpaque(false);
-
-        buttons.add(returnButton);
-        buttons.add(refreshButton);
-
-        JPanel formContent = new JPanel(new BorderLayout(0, 18));
-        formContent.setOpaque(false);
-
-        formContent.add(fields, BorderLayout.CENTER);
-        formContent.add(buttons, BorderLayout.SOUTH);
-
-        formCard.add(formContent, BorderLayout.CENTER);
-
-        // TABLE
+        form.add(returnButton);
+        form.add(refreshButton);
 
         returnsModel = new DefaultTableModel(
                 new String[] {
@@ -547,18 +467,23 @@ public class BorrowReturnPanel extends JPanel {
                 }, 0);
 
         returnsTable = new JTable(returnsModel);
+        styleTable(returnsTable);
 
-        JPanel tableCard = createCard("Return Records");
+        JPanel tablePanel = new JPanel(new BorderLayout(0, 10));
+        tablePanel.setBackground(lightBlue);
 
-        tableCard.add(
-                createTableScroll(returnsTable),
+        tablePanel.add(
+                createSectionTitle("Return Records"),
+                BorderLayout.NORTH);
+
+        tablePanel.add(
+                new JScrollPane(returnsTable),
                 BorderLayout.CENTER);
 
-        panel.add(formCard, BorderLayout.NORTH);
-        panel.add(tableCard, BorderLayout.CENTER);
+        panel.add(form, BorderLayout.NORTH);
+        panel.add(tablePanel, BorderLayout.CENTER);
 
         returnButton.addActionListener(e -> returnBook());
-
         refreshButton.addActionListener(e -> loadReturnsRecords());
 
         return panel;
@@ -638,8 +563,7 @@ public class BorrowReturnPanel extends JPanel {
                     conn.commit();
 
                     JOptionPane.showMessageDialog(
-                            this,
-                            "Book returned successfully!");
+                            this, "Book returned successfully!");
 
                     returnBorrowingIdField.setText("");
                     remarksField.setText("");
@@ -656,8 +580,7 @@ public class BorrowReturnPanel extends JPanel {
         } catch (NumberFormatException ex) {
 
             JOptionPane.showMessageDialog(
-                    this,
-                    "Borrowing ID must be a number.");
+                    this, "Borrowing ID must be a number.");
 
         } catch (IllegalArgumentException ex) {
 
@@ -666,8 +589,7 @@ public class BorrowReturnPanel extends JPanel {
         } catch (SQLException ex) {
 
             JOptionPane.showMessageDialog(
-                    this,
-                    "Return error: " + ex.getMessage());
+                    this, "Return error: " + ex.getMessage());
         }
     }
 
@@ -705,9 +627,9 @@ public class BorrowReturnPanel extends JPanel {
 
     private JPanel createOverduePanel() {
 
-        JPanel panel = createContentPanel();
-
-        JPanel tableCard = createCard("Overdue Book Records");
+        JPanel panel = new JPanel(new BorderLayout(15, 15));
+        panel.setBackground(lightBlue);
+        panel.setBorder(BorderFactory.createEmptyBorder(15, 5, 5, 5));
 
         overdueModel = new DefaultTableModel(
                 new String[] {
@@ -721,35 +643,30 @@ public class BorrowReturnPanel extends JPanel {
                 }, 0);
 
         overdueTable = new JTable(overdueModel);
+        styleTable(overdueTable);
 
-        JButton refreshButton = createButton(
-                "Refresh Overdue Records", blue);
+        JButton refreshButton = createRoundedButton(
+                "Refresh Overdue Records",
+                blue,
+                new Color(55, 120, 205));
 
-        JPanel buttonPanel = new JPanel(
-                new FlowLayout(FlowLayout.RIGHT));
-        buttonPanel.setOpaque(false);
+        JPanel topPanel = new JPanel(new BorderLayout());
+        topPanel.setBackground(lightBlue);
+        topPanel.add(refreshButton, BorderLayout.CENTER);
 
-        buttonPanel.add(refreshButton);
+        JPanel tablePanel = new JPanel(new BorderLayout(0, 10));
+        tablePanel.setBackground(lightBlue);
 
-        JPanel top = new JPanel(new BorderLayout());
-        top.setOpaque(false);
+        tablePanel.add(
+                createSectionTitle("Overdue Records"),
+                BorderLayout.NORTH);
 
-        JLabel description = new JLabel(
-                "Monitor books that have passed their due dates.");
-
-        description.setFont(new Font("Arial", Font.PLAIN, 13));
-        description.setForeground(gray);
-
-        top.add(description, BorderLayout.WEST);
-        top.add(buttonPanel, BorderLayout.EAST);
-
-        tableCard.add(top, BorderLayout.NORTH);
-
-        tableCard.add(
-                createTableScroll(overdueTable),
+        tablePanel.add(
+                new JScrollPane(overdueTable),
                 BorderLayout.CENTER);
 
-        panel.add(tableCard, BorderLayout.CENTER);
+        panel.add(topPanel, BorderLayout.NORTH);
+        panel.add(tablePanel, BorderLayout.CENTER);
 
         refreshButton.addActionListener(e -> loadOverdueRecords());
 
@@ -803,45 +720,12 @@ public class BorrowReturnPanel extends JPanel {
         loadOverdueRecords();
     }
 
-    // ================= ROUNDED PANEL =================
+    // ================= TAB NAVIGATION =================
 
-    private class RoundedPanel extends JPanel {
+    public void showTab(int index) {
 
-        private Color backgroundColor;
-        private int radius;
-
-        public RoundedPanel(Color color, int radius) {
-
-            this.backgroundColor = color;
-            this.radius = radius;
-
-            setOpaque(false);
-        }
-
-        @Override
-        protected void paintComponent(Graphics g) {
-
-            Graphics2D g2 = (Graphics2D) g.create();
-
-            g2.setRenderingHint(
-                    RenderingHints.KEY_ANTIALIASING,
-                    RenderingHints.VALUE_ANTIALIAS_ON);
-
-            g2.setColor(backgroundColor);
-
-            g2.fillRoundRect(
-                    0, 0, getWidth(), getHeight(),
-                    radius, radius);
-
-            g2.setColor(new Color(225, 231, 240));
-
-            g2.drawRoundRect(
-                    0, 0, getWidth() - 1, getHeight() - 1,
-                    radius, radius);
-
-            g2.dispose();
-
-            super.paintComponent(g);
+        if (index >= 0 && index < tabs.getTabCount()) {
+            tabs.setSelectedIndex(index);
         }
     }
 }
