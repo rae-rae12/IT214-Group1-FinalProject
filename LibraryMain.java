@@ -37,7 +37,7 @@ public class LibraryMain extends JFrame {
         main.add(dashboard(), "DASHBOARD");
         borrowReturnPanel = new BorrowReturnPanel(layout, main);
         main.add(borrowReturnPanel, "BORROW_RETURN");
-        borrowers = new Borrower(layout, main);
+        borrowers = new Borrower(layout, main, this);
         main.add(borrowers, "BORROWER");
 
 
@@ -439,7 +439,7 @@ JButton overdue = new JButton("Overdue");
     );
 
     JLabel messageText2 = new JLabel(
-        "   — Dr. A.P.J. Abdul Kalam"
+        "  — Dr. A.P.J. Abdul Kalam"
     );
 
     messageText.setFont(new Font("Arial", Font.PLAIN, 13));

@@ -81,7 +81,11 @@ public class Borrower extends JPanel {
     JTable borrowerTable;
 
 
-    public Borrower(CardLayout layout, JPanel main) {
+    LibraryMain libraryMain;
+
+    public Borrower(CardLayout layout, JPanel main, LibraryMain libraryMain) {
+        this.libraryMain = libraryMain;
+
         setLayout(new BorderLayout(15, 15));
         setBackground(lightBlue);
         setBorder(BorderFactory.createEmptyBorder(25, 30, 25, 30));
