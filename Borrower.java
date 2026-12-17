@@ -49,7 +49,7 @@ public class Borrower extends JPanel {
             super.paintComponent(g);
         }
     }
-    
+
     RoundedButton registerBtn = new RoundedButton("Register Student", btblue, darkBlue);
     RoundedButton searchBtn = new RoundedButton("Search", btblue, darkBlue);
     RoundedButton showAllBtn = new RoundedButton("Show All", darkBlue, btblue);
@@ -59,6 +59,7 @@ public class Borrower extends JPanel {
 
     DefaultTableModel tableModel;
     JTable borrowerTable;
+
 
     public Borrower(CardLayout layout, JPanel main) {
         setLayout(new BorderLayout(15, 15));
