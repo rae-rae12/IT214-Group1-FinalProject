@@ -3,19 +3,19 @@ import java.sql.*;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 
-public class Books extends JFrame {
+public class Books extends JPanel {
     private JTextField txtISBN, txtTitle, txtAuthor, txtPublisher, txtQuantity, txtSearch;
     private JComboBox<String> cmbCategory;
     private JTable table;
     private DefaultTableModel model;
     private int selectedID = -1;
+    private CardLayout layout;
+    private JPanel main;
 
-    public Books() {
-        setTitle("Books Management");
-        setSize(1150, 750);
-        setMinimumSize(new Dimension(950, 650));
-        setLocationRelativeTo(null);
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+    public Books(CardLayout layout, JPanel main) {
+        this.layout = layout;
+        this.main = main;
+        setLayout(new BorderLayout());
 
         Color navy = new Color(25, 42, 86);
         Color blue = new Color(45, 91, 180);
@@ -48,6 +48,11 @@ public class Books extends JFrame {
         headerText.add(subtitle);
         header.add(headerText, BorderLayout.WEST);
 
+        JButton btnBack = new JButton("← Back to Dashboard");
+        styleButton(btnBack, new Color(100, 110, 125), Color.WHITE);
+        header.add(btnBack, BorderLayout.EAST);
+        btnBack.addActionListener(e -> layout.show(main, "DASHBOARD"));
+
         // Book information card
         RoundedPanel formCard = new RoundedPanel(new BorderLayout(10, 15), 18, white, new Color(220, 226, 237));
         formCard.setBackground(white);
@@ -67,8 +72,8 @@ public class Books extends JFrame {
         txtQuantity = new JTextField();
 
         cmbCategory = new JComboBox<>(new String[] {
-            "Information Technology", "Science", "Mathematics",
-            "English", "History", "Literature", "Other"
+                "Information Technology", "Science", "Mathematics",
+                "English", "History", "Literature", "Other"
         });
 
         styleField(txtISBN);
@@ -80,9 +85,8 @@ public class Books extends JFrame {
         cmbCategory.setFont(new Font("Segoe UI", Font.PLAIN, 14));
         cmbCategory.setPreferredSize(new Dimension(180, 36));
         cmbCategory.setBorder(BorderFactory.createCompoundBorder(
-            new RoundedBorder(12, new Color(205, 215, 230)),
-            BorderFactory.createEmptyBorder(2, 8, 2, 8)
-        ));
+                new RoundedBorder(12, new Color(205, 215, 230)),
+                BorderFactory.createEmptyBorder(2, 8, 2, 8)));
 
         form.add(createLabel("ISBN"));
         form.add(txtISBN);
@@ -154,8 +158,8 @@ public class Books extends JFrame {
 
         // Books table
         model = new DefaultTableModel(new String[] {
-            "ID", "ISBN", "Book Title", "Author",
-            "Category", "Publisher", "Quantity", "Available"
+                "ID", "ISBN", "Book Title", "Author",
+                "Category", "Publisher", "Quantity", "Available"
         }, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -173,8 +177,8 @@ public class Books extends JFrame {
 
                 if (!isRowSelected(row)) {
                     c.setBackground(row % 2 == 0
-                        ? Color.WHITE
-                        : new Color(240, 245, 252));
+                            ? Color.WHITE
+                            : new Color(240, 245, 252));
                     c.setForeground(new Color(45, 55, 75));
                 }
 
@@ -199,8 +203,7 @@ public class Books extends JFrame {
 
         JScrollPane scrollPane = new JScrollPane(table);
         scrollPane.setBorder(BorderFactory.createLineBorder(
-            new Color(220, 226, 237)
-        ));
+                new Color(220, 226, 237)));
         scrollPane.getViewport().setBackground(white);
 
         // Table card
@@ -229,7 +232,7 @@ public class Books extends JFrame {
 
         content.add(header, BorderLayout.NORTH);
         content.add(body, BorderLayout.CENTER);
-        add(content);
+        add(content, BorderLayout.CENTER);
 
         // Button actions
         btnAdd.addActionListener(e -> addBook());
@@ -251,8 +254,7 @@ public class Books extends JFrame {
                 int row = table.convertRowIndexToModel(table.getSelectedRow());
 
                 selectedID = Integer.parseInt(
-                    model.getValueAt(row, 0).toString()
-                );
+                        model.getValueAt(row, 0).toString());
 
                 txtISBN.setText(cell(row, 1));
                 txtTitle.setText(cell(row, 2));
@@ -284,7 +286,7 @@ public class Books extends JFrame {
         protected void paintComponent(Graphics g) {
             Graphics2D g2 = (Graphics2D) g.create();
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
-                                RenderingHints.VALUE_ANTIALIAS_ON);
+                    RenderingHints.VALUE_ANTIALIAS_ON);
             int w = getWidth() - 1;
             int h = getHeight() - 1;
             g2.setColor(fill);
@@ -311,7 +313,7 @@ public class Books extends JFrame {
         public void paintBorder(Component c, Graphics g, int x, int y, int width, int height) {
             Graphics2D g2 = (Graphics2D) g.create();
             g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
-                                RenderingHints.VALUE_ANTIALIAS_ON);
+                    RenderingHints.VALUE_ANTIALIAS_ON);
             g2.setColor(color);
             g2.drawRoundRect(x, y, width - 1, height - 1, radius, radius);
             g2.dispose();
@@ -335,9 +337,8 @@ public class Books extends JFrame {
         field.setPreferredSize(new Dimension(180, 36));
         field.setOpaque(false);
         field.setBorder(BorderFactory.createCompoundBorder(
-            new RoundedBorder(12, new Color(205, 215, 230)),
-            BorderFactory.createEmptyBorder(5, 10, 5, 10)
-        ));
+                new RoundedBorder(12, new Color(205, 215, 230)),
+                BorderFactory.createEmptyBorder(5, 10, 5, 10)));
     }
 
     private void styleButton(JButton button, Color bg, Color fg) {
@@ -346,9 +347,8 @@ public class Books extends JFrame {
         button.setForeground(fg);
         button.setFocusPainted(false);
         button.setBorder(BorderFactory.createCompoundBorder(
-            new RoundedBorder(12, bg),
-            BorderFactory.createEmptyBorder(9, 18, 9, 18)
-        ));
+                new RoundedBorder(12, bg),
+                BorderFactory.createEmptyBorder(9, 18, 9, 18)));
         button.setCursor(new Cursor(Cursor.HAND_CURSOR));
         button.setOpaque(true);
         button.setContentAreaFilled(false);
@@ -359,7 +359,7 @@ public class Books extends JFrame {
                 AbstractButton b = (AbstractButton) c;
                 Graphics2D g2 = (Graphics2D) g.create();
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
-                                    RenderingHints.VALUE_ANTIALIAS_ON);
+                        RenderingHints.VALUE_ANTIALIAS_ON);
                 g2.setColor(b.getModel().isPressed() ? bg.darker() : bg);
                 g2.fillRoundRect(0, 0, c.getWidth(), c.getHeight(), 18, 18);
                 g2.dispose();
@@ -379,13 +379,14 @@ public class Books extends JFrame {
     }
 
     private void addBook() {
-        if (!validateFields()) return;
+        if (!validateFields())
+            return;
 
         String sql = "INSERT INTO books (isbn, title, author, category, publisher, quantity, available_quantity) "
-                   + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+                + "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection con = connect();
-             PreparedStatement pst = con.prepareStatement(sql)) {
+                PreparedStatement pst = con.prepareStatement(sql)) {
 
             int qty = Integer.parseInt(txtQuantity.getText().trim());
 
@@ -414,13 +415,14 @@ public class Books extends JFrame {
             return;
         }
 
-        if (!validateFields()) return;
+        if (!validateFields())
+            return;
 
         String sql = "UPDATE books SET isbn=?, title=?, author=?, category=?, publisher=?, "
-                   + "quantity=?, available_quantity=available_quantity + (? - quantity) WHERE book_id=?";
+                + "quantity=?, available_quantity=available_quantity + (? - quantity) WHERE book_id=?";
 
         try (Connection con = connect();
-             PreparedStatement pst = con.prepareStatement(sql)) {
+                PreparedStatement pst = con.prepareStatement(sql)) {
 
             int qty = Integer.parseInt(txtQuantity.getText().trim());
 
@@ -436,7 +438,7 @@ public class Books extends JFrame {
             int count = pst.executeUpdate();
 
             JOptionPane.showMessageDialog(this,
-                count > 0 ? "Book updated successfully!" : "Book record not found.");
+                    count > 0 ? "Book updated successfully!" : "Book record not found.");
 
             clearFields();
             loadBooks("");
@@ -453,35 +455,34 @@ public class Books extends JFrame {
         }
 
         int choice = JOptionPane.showConfirmDialog(
-            this,
-            "Are you sure you want to delete this book?",
-            "Delete Confirmation",
-            JOptionPane.YES_NO_OPTION
-        );
+                this,
+                "Are you sure you want to delete this book?",
+                "Delete Confirmation",
+                JOptionPane.YES_NO_OPTION);
 
-        if (choice != JOptionPane.YES_OPTION) return;
+        if (choice != JOptionPane.YES_OPTION)
+            return;
 
         String sql = "DELETE FROM books WHERE book_id=?";
 
         try (Connection con = connect();
-             PreparedStatement pst = con.prepareStatement(sql)) {
+                PreparedStatement pst = con.prepareStatement(sql)) {
 
             pst.setInt(1, selectedID);
             int count = pst.executeUpdate();
 
             JOptionPane.showMessageDialog(this,
-                count > 0 ? "Book deleted successfully!" : "Book record not found.");
+                    count > 0 ? "Book deleted successfully!" : "Book record not found.");
 
             clearFields();
             loadBooks("");
 
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(
-                this,
-                "Delete Error: The book may have existing borrowing records.\n" + ex.getMessage(),
-                "Database Error",
-                JOptionPane.ERROR_MESSAGE
-            );
+                    this,
+                    "Delete Error: The book may have existing borrowing records.\n" + ex.getMessage(),
+                    "Database Error",
+                    JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -493,10 +494,10 @@ public class Books extends JFrame {
         model.setRowCount(0);
 
         String sql = "SELECT book_id, isbn, title, author, category, publisher, quantity, available_quantity "
-                   + "FROM books WHERE isbn LIKE ? OR title LIKE ? OR author LIKE ? ORDER BY book_id DESC";
+                + "FROM books WHERE isbn LIKE ? OR title LIKE ? OR author LIKE ? ORDER BY book_id DESC";
 
         try (Connection con = connect();
-             PreparedStatement pst = con.prepareStatement(sql)) {
+                PreparedStatement pst = con.prepareStatement(sql)) {
 
             String key = "%" + keyword + "%";
             pst.setString(1, key);
@@ -506,14 +507,14 @@ public class Books extends JFrame {
             try (ResultSet rs = pst.executeQuery()) {
                 while (rs.next()) {
                     model.addRow(new Object[] {
-                        rs.getInt("book_id"),
-                        rs.getString("isbn"),
-                        rs.getString("title"),
-                        rs.getString("author"),
-                        rs.getString("category"),
-                        rs.getString("publisher"),
-                        rs.getInt("quantity"),
-                        rs.getInt("available_quantity")
+                            rs.getInt("book_id"),
+                            rs.getString("isbn"),
+                            rs.getString("title"),
+                            rs.getString("author"),
+                            rs.getString("category"),
+                            rs.getString("publisher"),
+                            rs.getInt("quantity"),
+                            rs.getInt("available_quantity")
                     });
                 }
             }
@@ -530,9 +531,8 @@ public class Books extends JFrame {
                 || txtQuantity.getText().trim().isEmpty()) {
 
             JOptionPane.showMessageDialog(
-                this,
-                "Please fill in ISBN, Book Title, Author, and Quantity."
-            );
+                    this,
+                    "Please fill in ISBN, Book Title, Author, and Quantity.");
             return false;
         }
 
@@ -543,9 +543,8 @@ public class Books extends JFrame {
             }
         } catch (NumberFormatException ex) {
             JOptionPane.showMessageDialog(
-                this,
-                "Quantity must be a valid whole number."
-            );
+                    this,
+                    "Quantity must be a valid whole number.");
             return false;
         }
 
@@ -565,15 +564,11 @@ public class Books extends JFrame {
 
     private void showError(String title, SQLException ex) {
         JOptionPane.showMessageDialog(
-            this,
-            title + ": " + ex.getMessage(),
-            "Database Error",
-            JOptionPane.ERROR_MESSAGE
-        );
+                this,
+                title + ": " + ex.getMessage(),
+                "Database Error",
+                JOptionPane.ERROR_MESSAGE);
         ex.printStackTrace();
     }
 
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new Books().setVisible(true));
-    }
 }
