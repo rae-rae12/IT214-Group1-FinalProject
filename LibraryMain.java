@@ -261,156 +261,206 @@ public class LibraryMain extends JFrame {
         return Inthecenter;
     }
 
-   
 private JPanel dashboard() {
+
+
+    Color sideBg = new Color(20, 45, 75);
+    Color menuBlue = new Color(37, 99, 180);
+    Color menuHover = new Color(50, 120, 205);
+    Color logoutRed = new Color(190, 65, 64);
+    Color logoutHover = new Color(210, 75, 75);
+
+    Color lightBlue = new Color(240, 246, 251);
+    Color panelBlue = new Color(238, 247, 251);
+
 
     JPanel Dform = new JPanel(new BorderLayout());
     Dform.setBackground(lightBlue);
 
-    // SIDEBAR
-    JPanel side2 = new JPanel();
-    side2.setLayout(new BoxLayout(side2, BoxLayout.Y_AXIS));
-    side2.setBackground(darkBlue);
-    side2.setPreferredSize(new Dimension(220, 60));
-    side2.setBorder(BorderFactory.createEmptyBorder(25, 15, 20, 15));
+    JPanel sideb = new JPanel();
+    sideb.setLayout(new BoxLayout(sideb, BoxLayout.Y_AXIS));
+    sideb.setBackground(sideBg);
+    sideb.setPreferredSize(new Dimension(220, 700));
+    sideb.setBorder(BorderFactory.createEmptyBorder(25, 15, 20, 15));
 
     JLabel logo = new JLabel("Library Menu");
-    logo.setFont(new Font("Arial", Font.BOLD, 19));
+    logo.setFont(new Font("Arial", Font.BOLD, 22));
     logo.setForeground(Color.WHITE);
     logo.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-    JLabel ikaduhaLogo = new JLabel("SCHOOL LIBRARY");
-    ikaduhaLogo.setFont(new Font("Arial", Font.PLAIN, 11));
-    ikaduhaLogo.setForeground(new Color(190, 210, 235));
-    ikaduhaLogo.setAlignmentX(Component.CENTER_ALIGNMENT);
+    JLabel logoSub = new JLabel("SCHOOL LIBRARY");
+    logoSub.setFont(new Font("Arial", Font.PLAIN, 13));
+    logoSub.setForeground(new Color(210, 225, 245));
+    logoSub.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-    side2.add(logo);
-    side2.add(Box.createVerticalStrut(5));
-    side2.add(ikaduhaLogo);
-    side2.add(Box.createVerticalStrut(45));
+    sideb.add(logo);
+    sideb.add(Box.createVerticalStrut(5));
+    sideb.add(logoSub);
 
+    sideb.add(Box.createVerticalStrut(55));
 
-    JButton books = new RoundedB("Books", btblue, new Color(55, 120, 205));
-    JButton borrowers = new RoundedB("Borrowers", btblue, new Color(55, 120, 205));
-    JButton borrowing = new RoundedB("Borrowing", btblue, new Color(55, 120, 205));
-    JButton returns = new RoundedB("Returns", btblue, new Color(55, 120, 205));
-    JButton overdue = new RoundedB("Overdue Records", btblue, new Color(55, 120, 205));
+   JButton books = new JButton("Books");
+JButton borrowers = new JButton("Borrowers");
+JButton borrowing = new JButton("Borrowing");
+JButton returns = new JButton("Returns");
+JButton overdue = new JButton("Overdue");
 
-    JButton[] menuButtons = {books, borrowers, borrowing, returns, overdue};
+    JButton[] buttons = {
+    books, borrowers, borrowing, returns, overdue
+    };
 
-    for (JButton btn : menuButtons) {
-        btn.setAlignmentX(Component.CENTER_ALIGNMENT);
-        btn.setMaximumSize(new Dimension(220, 45));
-         btn.setPreferredSize(new Dimension(260, 45));
+    for (JButton btn : buttons) {
 
-        side2.add(btn);
-        side2.add(Box.createVerticalStrut(12));
-    }
+    btn.setFont(new Font("Arial", Font.BOLD, 15));
+    btn.setForeground(Color.WHITE);
+    btn.setBackground(menuBlue);
+    btn.setMaximumSize(new Dimension(159, 45));
+    btn.setPreferredSize(new Dimension(159, 45));
+    btn.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-    side2.add(Box.createVerticalGlue());
+    btn.setFocusPainted(false);
+    btn.setBorderPainted(false);
+    btn.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
-    JButton logout = new RoundedB(
-        "Logout", new Color(190, 65, 65), new Color(215, 75, 75)
-    );
+    sideb.add(btn);
+    sideb.add(Box.createVerticalStrut(15));
+}
+    sideb.add(Box.createVerticalGlue());
 
+    JButton logout = new JButton("Logout");
+
+    logout.setFont(new Font("Arial", Font.BOLD, 15));
+    logout.setForeground(Color.WHITE);
+    logout.setBackground(logoutRed);
+    logout.setMaximumSize(new Dimension(159, 45));
+    logout.setPreferredSize(new Dimension(159, 45));
     logout.setAlignmentX(Component.CENTER_ALIGNMENT);
-    logout.setMaximumSize(new Dimension(220, 55));
-    logout.setPreferredSize(new Dimension(260, 55));
-  
-    side2.add(logout);
 
- 
-    JPanel content = new JPanel(new BorderLayout(0, 25));
+    logout.setFocusPainted(false);
+    logout.setBorderPainted(false);
+    logout.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+    sideb.add(logout);
+
+
+    JPanel content = new JPanel(new BorderLayout());
     content.setBackground(lightBlue);
-    content.setBorder(BorderFactory.createEmptyBorder(35, 35, 30, 35));
-    JPanel headerPanel = new JPanel(new BorderLayout());
-    headerPanel.setBackground(lightBlue);
 
-    JPanel heading = new JPanel();
-    heading.setLayout(new BoxLayout(heading, BoxLayout.Y_AXIS));
-    heading.setBackground(lightBlue);
+  
 
-    JLabel welcome = new JLabel("Dashboard");
-    welcome.setFont(new Font("Arial", Font.BOLD, 30));
-    welcome.setForeground(darkBlue);
-
-    JLabel subtitle = new JLabel(
-        "Welcome to your School Library Management System."
+    JPanel header = new JPanel(new BorderLayout());
+    header.setBackground(panelBlue);
+    header.setPreferredSize(new Dimension(880, 85));
+    header.setBorder(
+        BorderFactory.createEmptyBorder(20, 30, 20, 30)
     );
-    subtitle.setFont(new Font("Arial", Font.PLAIN, 14));
-    subtitle.setForeground(Color.GRAY);
 
-    heading.add(welcome);
-    heading.add(Box.createVerticalStrut(8));
-    heading.add(subtitle);
+    JLabel systemTitle = new JLabel(
+        "School Library Management System"
+    );
 
-    JLabel status = new JLabel(" LIBRARY ADMIN ");
-    status.setFont(new Font("Arial", Font.BOLD, 12));
-    status.setForeground(btblue);
-    status.setBorder(BorderFactory.createCompoundBorder(
-        BorderFactory.createLineBorder(new Color(190, 215, 245), 1, true),
-        BorderFactory.createEmptyBorder(10, 12, 10, 12)
-    ));
 
-    headerPanel.add(heading, BorderLayout.WEST);
-    headerPanel.add(status, BorderLayout.EAST);
-
+    header.add(systemTitle, BorderLayout.WEST);
     
-    JPanel info = new JPanel(new GridLayout(2, 3, 20, 20));
-    info.setBackground(lightBlue);
 
-    info.add(Card1("01", "0", "Total Books",
-        "Registered books", btblue));
 
-    info.add(Card1("02", "0", "Total Borrowers",
-        "Registered members", new Color(30, 145, 130)));
-
-    info.add(Card1("03", "0", "Borrowed Books",
-        "Currently borrowed", new Color(225, 155, 55)));
-
-    info.add(Card1("04", "0", "Returned Books",
-        "Successfully returned", new Color(65, 145, 95)));
-
-    info.add(Card1("05", "0", "Overdue Books",
-        "Past due date", new Color(195, 75, 75)));
-
-   
-    JPanel ubos = new Rounded(Color.WHITE, 15);
-    ubos.setLayout(new BorderLayout());
-    ubos.setBorder(BorderFactory.createEmptyBorder(20, 22, 20, 22));
-
-    JLabel TitlesaUbos = new JLabel("Library Management Overview");
-    TitlesaUbos.setFont(new Font("Arial", Font.BOLD, 16));
-    TitlesaUbos.setForeground(darkBlue);
-
-    JLabel TextsaUbos = new JLabel(
-        "Manage books, borrowers, borrowing and returns efficiently."
+    JPanel welcomePanel = new JPanel(new BorderLayout());
+    welcomePanel.setBackground(lightBlue);
+    welcomePanel.setBorder(
+        BorderFactory.createEmptyBorder(60, 55, 60, 55)
     );
-    TextsaUbos.setFont(new Font("Arial", Font.PLAIN, 13));
-    TextsaUbos.setForeground(Color.GRAY);
 
-    JPanel ContentUbos = new JPanel();
-    ContentUbos.setLayout(new BoxLayout(ContentUbos, BoxLayout.Y_AXIS));
-    ContentUbos.setOpaque(false);
+    JPanel welcomeText = new JPanel();
+    welcomeText.setLayout(
+        new BoxLayout(welcomeText, BoxLayout.Y_AXIS)
+    );
+    welcomeText.setOpaque(false);
 
-    ContentUbos.add(TitlesaUbos);
-    ContentUbos.add(Box.createVerticalStrut(8));
-    ContentUbos.add(TextsaUbos);
+    JPanel line = new JPanel();
+    line.setBackground(menuBlue);
+    line.setPreferredSize(new Dimension(85, 7));
+    line.setMaximumSize(new Dimension(85, 7));
+    line.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-    ubos.add(ContentUbos, BorderLayout.CENTER);
+    JLabel welcome1 = new JLabel("Welcome to ");
+    welcome1.setFont(new Font("Arial", Font.BOLD, 42));
+    welcome1.setForeground(sideBg);
+    welcome1.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-    JPanel ContentsaCenter = new JPanel(new BorderLayout(0, 25));
-    ContentsaCenter.setBackground(lightBlue);
-    ContentsaCenter.add(info, BorderLayout.CENTER);
-    ContentsaCenter.add(ubos, BorderLayout.SOUTH);
+    JLabel welcome2 = new JLabel("School Library Management System.");
+    welcome2.setFont(new Font("Arial", Font.BOLD, 42));
+    welcome2.setForeground(menuBlue);
+    welcome2.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-    content.add(headerPanel, BorderLayout.NORTH);
-    content.add(ContentsaCenter, BorderLayout.CENTER);
+    JLabel description1 = new JLabel(
+        "Manage your books, borrowers, and"
+    );
 
-    Dform.add(side2, BorderLayout.WEST);
+    description1.setFont(new Font("Arial", Font.PLAIN, 20));
+    description1.setForeground(new Color(65, 85, 120));
+    description1.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+    JLabel description2 = new JLabel(
+        "library transactions efficiently."
+    );
+
+    description2.setFont(new Font("Arial", Font.PLAIN, 20));
+    description2.setForeground(new Color(65, 85, 120));
+    description2.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+    welcomeText.add(Box.createVerticalGlue());
+    welcomeText.add(line);
+    welcomeText.add(Box.createVerticalStrut(25));
+    welcomeText.add(welcome1);
+    welcomeText.add(Box.createVerticalStrut(5));
+    welcomeText.add(welcome2);
+    welcomeText.add(Box.createVerticalStrut(25));
+    welcomeText.add(description1);
+    welcomeText.add(Box.createVerticalStrut(5));
+    welcomeText.add(description2);
+    welcomeText.add(Box.createVerticalStrut(35));
+
+
+    JPanel message = new JPanel(
+        new FlowLayout(FlowLayout.LEFT, 15, 15)
+    );
+
+    message.setBackground(new Color(220, 235, 250));
+    message.setMaximumSize(new Dimension(460, 85));
+    message.setPreferredSize(new Dimension(460, 85));
+    message.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+    JLabel messageIcon = new JLabel();
+    messageIcon.setFont(new Font("Arial", Font.BOLD, 20));
+    messageIcon.setForeground(menuBlue);
+
+    JLabel messageText = new JLabel(
+        "A library is not a luxury but one of the necessities of life."
+    );
+
+    JLabel messageText2 = new JLabel(
+        "   — Dr. A.P.J. Abdul Kalam"
+    );
+
+    messageText.setFont(new Font("Arial", Font.PLAIN, 13));
+    messageText.setForeground(sideBg);
+
+    message.add(messageIcon);
+    message.add(messageText);
+    message.add(messageText2);
+
+    welcomeText.add(message);
+    welcomeText.add(Box.createVerticalGlue());
+
+    welcomePanel.add(welcomeText, BorderLayout.CENTER);
+
+    content.add(header, BorderLayout.NORTH);
+    content.add(welcomePanel, BorderLayout.CENTER);
+
+    Dform.add(sideb, BorderLayout.WEST);
     Dform.add(content, BorderLayout.CENTER);
 
-   
+
     logout.addActionListener(e -> {
         layout.show(main, "LOGIN");
     });
@@ -440,123 +490,6 @@ private JPanel dashboard() {
     });
 
     return Dform;
-}
-
-private JPanel Card1(
-    String icon, String number, String title,
-    String description, Color accent
-) {
-
-    Rounded card = new Rounded(Color.WHITE, 15);
-
-    card.setLayout(new BorderLayout(0, 12));
-    card.setBorder(BorderFactory.createEmptyBorder(20, 18, 20, 18));
-
-    JLabel iLabel = new JLabel(icon);
-    iLabel.setFont(new Font("Arial", Font.BOLD, 13));
-    iLabel.setForeground(accent);
-
-    JLabel numLabel = new JLabel(number);
-    numLabel.setFont(new Font("Arial", Font.BOLD, 32));
-    numLabel.setForeground(darkBlue);
-
-    JLabel tiLabel = new JLabel(title);
-    tiLabel.setFont(new Font("Arial", Font.BOLD, 15));
-    tiLabel.setForeground(darkBlue);
-
-    JLabel descriptLabel = new JLabel(description);
-    descriptLabel.setFont(new Font("Arial", Font.PLAIN, 12));
-    descriptLabel.setForeground(Color.GRAY);
-
-    JPanel details = new JPanel();
-    details.setLayout(new BoxLayout(details, BoxLayout.Y_AXIS));
-    details.setOpaque(false);
-
-    details.add(numLabel);
-    details.add(Box.createVerticalStrut(8));
-    details.add(tiLabel);
-    details.add(Box.createVerticalStrut(5));
-    details.add(descriptLabel);
-
-    card.add(iLabel, BorderLayout.NORTH);
-    card.add(details, BorderLayout.CENTER);
-
-    return card;
-}
-
-class Rounded extends JPanel {
-
-    private Color bg;
-    private int radius;
-
-    public Rounded(Color bg, int radius) {
-        this.bg = bg;
-        this.radius = radius;
-        setOpaque(false);
-    }
-
-    @Override
-    protected void paintComponent(Graphics g) {
-        super.paintComponent(g);
-
-        Graphics2D g2 = (Graphics2D) g.create();
-
-        g2.setRenderingHint(
-            RenderingHints.KEY_ANTIALIASING,
-            RenderingHints.VALUE_ANTIALIAS_ON
-        );
-
-        g2.setColor(bg);
-        g2.fillRoundRect(
-            0, 0, getWidth(), getHeight(), radius, radius
-        );
-
-        g2.setColor(new Color(220, 228, 238));
-        g2.drawRoundRect(
-            0, 0, getWidth() - 1, getHeight() - 1, radius, radius
-        );
-
-        g2.dispose();
-    }
-}
-
-class RoundedB extends JButton {
-
-    private Color normal;
-    private Color hover;
-
-    public RoundedB(String text, Color normal, Color hover) {
-        super(text);
-
-        this.normal = normal;
-        this.hover = hover;
-
-        setFont(new Font("Arial", Font.BOLD, 14));
-        setForeground(Color.WHITE);
-        setFocusPainted(false);
-        setBorderPainted(false);
-        setContentAreaFilled(false);
-        setCursor(new Cursor(Cursor.HAND_CURSOR));
-        setHorizontalAlignment(SwingConstants.LEFT);
-        setBorder(BorderFactory.createEmptyBorder(10, 18, 10, 10));
-    }
-
-    @Override
-    protected void paintComponent(Graphics g) {
-        Graphics2D g2 = (Graphics2D) g.create();
-
-        g2.setRenderingHint(
-            RenderingHints.KEY_ANTIALIASING,
-            RenderingHints.VALUE_ANTIALIAS_ON
-        );
-
-        g2.setColor(getModel().isRollover() ? hover : normal);
-        g2.fillRoundRect(0, 0, getWidth(), getHeight(), 15, 15);
-
-        g2.dispose();
-
-        super.paintComponent(g);
-    }
 }
 
 
