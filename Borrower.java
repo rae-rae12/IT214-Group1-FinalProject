@@ -320,9 +320,7 @@ public class Borrower extends JPanel {
                 pstmt.close();
                 conn.close();
 
-                loadBorrowers("");
-            } catch (SQLException ex) {
-                JOptionPane.showMessageDialog(this, "Error deleting student: " + ex.getMessage());
+                
             }
         }
     }
