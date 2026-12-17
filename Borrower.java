@@ -25,21 +25,31 @@ public class Borrower extends JPanel {
     });
     JTextField searchField = new JTextField(20);
     JComboBox<String> statusBox;
-
     class RoundedButton extends JButton {
+        private int radius = 15;
 
         public RoundedButton(String text, Color bgColor, Color textColor) {
             super(text);
-
             setBackground(bgColor);
             setForeground(textColor);
             setFocusPainted(false);
             setBorderPainted(false);
-            setOpaque(true);
+            setContentAreaFilled(false);
+            setOpaque(false);
             setCursor(new Cursor(Cursor.HAND_CURSOR));
         }
-    }
 
+        @Override
+        protected void paintComponent(Graphics g) {
+            Graphics2D g2 = (Graphics2D) g.create();
+            g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+            g2.setColor(getBackground());
+            g2.fillRoundRect(0, 0, getWidth(), getHeight(), radius, radius);
+            g2.dispose();
+            super.paintComponent(g);
+        }
+    }
+    
     RoundedButton registerBtn = new RoundedButton("Register Student", btblue, darkBlue);
     RoundedButton searchBtn = new RoundedButton("Search", btblue, darkBlue);
     RoundedButton showAllBtn = new RoundedButton("Show All", darkBlue, btblue);
