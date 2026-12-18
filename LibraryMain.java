@@ -20,6 +20,8 @@ public class LibraryMain extends JFrame {
     BorrowReturnPanel borrowReturnPanel;
     Borrower borrowers;
 
+    JLabel totalBorrowersLabel = new JLabel("0");
+
    
     Color darkBlue = new Color(20, 45, 75);
     Color lightBlue = new Color(240, 245, 250);
@@ -39,6 +41,7 @@ public class LibraryMain extends JFrame {
         main.add(borrowReturnPanel, "BORROW_RETURN");
         borrowers = new Borrower(layout, main);
         main.add(borrowers, "BORROWER");
+        refreshDashboardCounts();
 
 
         add(main);
@@ -134,6 +137,20 @@ public class LibraryMain extends JFrame {
 
         return Inthecenter;
     }
+    public void refreshDashboardCounts() {
+    try (Connection conn = DBConnection.getConnection()) {
+        String sql = "SELECT COUNT(*) FROM borrowers";
+        PreparedStatement pstmt = conn.prepareStatement(sql);
+        ResultSet rs = pstmt.executeQuery();
+        if (rs.next()) {
+            totalBorrowersLabel.setText(String.valueOf(rs.getInt(1)));
+        }
+        rs.close();
+        pstmt.close();
+    } catch (SQLException ex) {
+        ex.printStackTrace();
+    }
+}
 
     private JPanel signup() {
 
@@ -359,19 +376,19 @@ private JPanel dashboard() {
     JPanel info = new JPanel(new GridLayout(2, 3, 20, 20));
     info.setBackground(lightBlue);
 
-    info.add(Card1("01", "0", "Total Books",
-        "Registered books", btblue));
+    info.add(Card1("01", new JLabel("0"), "Total Books",
+    "Registered books", btblue));
 
-    info.add(Card1("02", "0", "Total Borrowers",
+    info.add(Card1("02", totalBorrowersLabel, "Total Borrowers",
         "Registered members", new Color(30, 145, 130)));
 
-    info.add(Card1("03", "0", "Borrowed Books",
+    info.add(Card1("03", new JLabel("0"), "Borrowed Books",
         "Currently borrowed", new Color(225, 155, 55)));
 
-    info.add(Card1("04", "0", "Returned Books",
+    info.add(Card1("04", new JLabel("0"), "Returned Books",
         "Successfully returned", new Color(65, 145, 95)));
 
-    info.add(Card1("05", "0", "Overdue Books",
+    info.add(Card1("05", new JLabel("0"), "Overdue Books",
         "Past due date", new Color(195, 75, 75)));
 
    
@@ -442,10 +459,7 @@ private JPanel dashboard() {
     return Dform;
 }
 
-private JPanel Card1(
-    String icon, String number, String title,
-    String description, Color accent
-) {
+private JPanel Card1(String icon, JLabel numLabel, String title, String description, Color accent) {
 
     Rounded card = new Rounded(Color.WHITE, 15);
 
@@ -456,7 +470,6 @@ private JPanel Card1(
     iLabel.setFont(new Font("Arial", Font.BOLD, 13));
     iLabel.setForeground(accent);
 
-    JLabel numLabel = new JLabel(number);
     numLabel.setFont(new Font("Arial", Font.BOLD, 32));
     numLabel.setForeground(darkBlue);
 
