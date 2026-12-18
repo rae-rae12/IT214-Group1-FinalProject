@@ -379,17 +379,17 @@ private JPanel dashboard() {
     info.add(Card1("01", new JLabel("0"), "Total Books",
     "Registered books", btblue));
 
-    info.add(Card1("02", totalBorrowersLabel, "Total Borrowers",
-        "Registered members", new Color(30, 145, 130)));
+info.add(Card1("02", totalBorrowersLabel, "Total Borrowers",
+    "Registered members", new Color(30, 145, 130)));
 
-    info.add(Card1("03", new JLabel("0"), "Borrowed Books",
-        "Currently borrowed", new Color(225, 155, 55)));
+info.add(Card1("03", new JLabel("0"), "Borrowed Books",
+    "Currently borrowed", new Color(225, 155, 55)));
 
-    info.add(Card1("04", new JLabel("0"), "Returned Books",
-        "Successfully returned", new Color(65, 145, 95)));
+info.add(Card1("04", new JLabel("0"), "Returned Books",
+    "Successfully returned", new Color(65, 145, 95)));
 
-    info.add(Card1("05", new JLabel("0"), "Overdue Books",
-        "Past due date", new Color(195, 75, 75)));
+info.add(Card1("05", new JLabel("0"), "Overdue Books",
+    "Past due date", new Color(195, 75, 75)));
 
    
     JPanel ubos = new Rounded(Color.WHITE, 15);
@@ -459,7 +459,10 @@ private JPanel dashboard() {
     return Dform;
 }
 
-private JPanel Card1(String icon, JLabel numLabel, String title, String description, Color accent) {
+private JPanel Card1(
+    String icon, String number, String title,
+    String description, Color accent
+) {
 
     Rounded card = new Rounded(Color.WHITE, 15);
 
@@ -470,6 +473,7 @@ private JPanel Card1(String icon, JLabel numLabel, String title, String descript
     iLabel.setFont(new Font("Arial", Font.BOLD, 13));
     iLabel.setForeground(accent);
 
+    JLabel numLabel = new JLabel(number);
     numLabel.setFont(new Font("Arial", Font.BOLD, 32));
     numLabel.setForeground(darkBlue);
 
