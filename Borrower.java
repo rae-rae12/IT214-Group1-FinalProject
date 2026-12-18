@@ -25,18 +25,38 @@ public class Borrower extends JPanel {
     });
     JTextField searchField = new JTextField(20);
     JComboBox<String> statusBox;
+
     class RoundedButton extends JButton {
         private int radius = 15;
+        private Color normalColor;
+        private Color hoverColor;
 
-        public RoundedButton(String text, Color bgColor, Color textColor) {
+        public RoundedButton(String text, Color bgColor, Color textColor, Color hoverColor) {
             super(text);
-            setBackground(bgColor);
+            this.normalColor = bgColor;
+            this.hoverColor = hoverColor;
+
+            setBackground(normalColor);
             setForeground(textColor);
             setFocusPainted(false);
             setBorderPainted(false);
             setContentAreaFilled(false);
             setOpaque(false);
             setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+            addMouseListener(new java.awt.event.MouseAdapter() {
+                @Override
+                public void mouseEntered(java.awt.event.MouseEvent e) {
+                    setBackground(hoverColor);
+                    repaint();
+                }
+
+                @Override
+                public void mouseExited(java.awt.event.MouseEvent e) {
+                    setBackground(normalColor);
+                    repaint();
+                }
+            });
         }
 
         @Override
@@ -50,12 +70,12 @@ public class Borrower extends JPanel {
         }
     }
 
-    RoundedButton registerBtn = new RoundedButton("Register Student", btblue, darkBlue);
-    RoundedButton searchBtn = new RoundedButton("Search", btblue, darkBlue);
-    RoundedButton showAllBtn = new RoundedButton("Show All", darkBlue, btblue);
-    RoundedButton toggleStatusBtn = new RoundedButton("Toggle Allowed / Blocked", btblue, darkBlue);
-    RoundedButton deleteBtn = new RoundedButton("Remove Student", new Color(180, 40, 40), new Color(120, 20, 20));
-    RoundedButton backBtn = new RoundedButton("Back to Dashboard", darkBlue, btblue);
+    RoundedButton registerBtn = new RoundedButton("Register Student", darkBlue, Color.WHITE, btblue);
+    RoundedButton searchBtn = new RoundedButton("Search", darkBlue, Color.WHITE, btblue);
+    RoundedButton showAllBtn = new RoundedButton("Show All", darkBlue, Color.WHITE, btblue);
+    RoundedButton toggleStatusBtn = new RoundedButton("Toggle Allowed / Blocked", darkBlue, Color.WHITE, btblue);
+    RoundedButton deleteBtn = new RoundedButton("Remove Student", new Color(180, 40, 40), Color.WHITE, new Color(210, 60, 60));
+    RoundedButton backBtn = new RoundedButton("Back to Dashboard", darkBlue, Color.WHITE, btblue);
 
     DefaultTableModel tableModel;
     JTable borrowerTable;
