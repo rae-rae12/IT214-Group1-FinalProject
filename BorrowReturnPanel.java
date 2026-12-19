@@ -26,7 +26,7 @@ public class BorrowReturnPanel extends JPanel {
 
     private JTabbedPane tabs;
 
-    // COLORS
+    
     private final Color darkBlue = new Color(20, 40, 75);
     private final Color lightBlue = new Color(240, 245, 250);
     private final Color blue = new Color(37, 99, 180);
@@ -41,7 +41,7 @@ public class BorrowReturnPanel extends JPanel {
         setBackground(lightBlue);
         setBorder(BorderFactory.createEmptyBorder(20, 25, 20, 25));
 
-        // ===== MAIN HEADER =====
+      
 
         JPanel headerPanel = new JPanel(new BorderLayout());
         headerPanel.setBackground(lightBlue);
@@ -66,7 +66,7 @@ public class BorrowReturnPanel extends JPanel {
 
         add(headerPanel, BorderLayout.NORTH);
 
-        // ===== TABS =====
+       
 
         tabs = new JTabbedPane();
         tabs.setFont(new Font("Arial", Font.BOLD, 14));
@@ -82,7 +82,7 @@ public class BorrowReturnPanel extends JPanel {
         refreshAllTables();
     }
 
-    // ===== ROUNDED BUTTON =====
+  
 
     private JButton createRoundedButton(
             String text, Color normal, Color hover) {
@@ -124,7 +124,7 @@ public class BorrowReturnPanel extends JPanel {
         return button;
     }
 
-    // ===== PANEL TITLE =====
+  
 
     private JLabel createSectionTitle(String text) {
 
@@ -137,7 +137,7 @@ public class BorrowReturnPanel extends JPanel {
         return label;
     }
 
-    // ===== TABLE DESIGN =====
+
 
     private void styleTable(JTable table) {
 
@@ -172,7 +172,7 @@ public class BorrowReturnPanel extends JPanel {
         }
     }
 
-    // ===== FORM DESIGN =====
+
 
     private JPanel createFormPanel(int rows) {
 
@@ -201,7 +201,6 @@ public class BorrowReturnPanel extends JPanel {
                         BorderFactory.createEmptyBorder(5, 10, 5, 10)));
     }
 
-    // ================= BORROWING =================
 
     private JPanel createBorrowingPanel() {
 
@@ -427,7 +426,7 @@ public class BorrowReturnPanel extends JPanel {
         }
     }
 
-    // ================= RETURNS ==================
+    
 
     private JPanel createReturnsPanel() {
 
@@ -623,7 +622,6 @@ public class BorrowReturnPanel extends JPanel {
         }
     }
 
-    // ================= OVERDUE RECORDS =================
 
     private JPanel createOverduePanel() {
 
@@ -673,45 +671,68 @@ public class BorrowReturnPanel extends JPanel {
         return panel;
     }
 
-    private void loadOverdueRecords() {
+ private void loadOverdueRecords() {
 
-        overdueModel.setRowCount(0);
+    overdueModel.setRowCount(0);
 
-        String sql = "SELECT o.overdue_id, o.borrowing_id, "
-                + "br.full_name, bk.title, b.due_date, "
-                + "o.overdue_days, o.penalty_amount "
-                + "FROM overdue_records o "
-                + "JOIN borrowing b ON o.borrowing_id = b.borrowing_id "
-                + "JOIN borrowers br ON b.borrower_id = br.borrower_id "
-                + "JOIN books bk ON b.book_id = bk.book_id "
-                + "ORDER BY o.overdue_days DESC";
+    try (Connection conn = DBConnection.getConnection();
+            Statement st = conn.createStatement()) {
 
-        try (Connection conn = DBConnection.getConnection();
-                Statement st = conn.createStatement();
-                ResultSet rs = st.executeQuery(sql)) {
+      
+        st.executeUpdate(
+                "DELETE FROM overdue_records WHERE borrowing_id IN "
+                + "(SELECT borrowing_id FROM borrowing WHERE status = 'Returned')");
 
-            while (rs.next()) {
+  
+        st.executeUpdate(
+                "INSERT INTO overdue_records (borrowing_id, overdue_days, penalty_amount) "
+                + "SELECT borrowing_id, DATEDIFF(CURDATE(), due_date), "
+                + "DATEDIFF(CURDATE(), due_date) * 5.00 "
+                + "FROM borrowing WHERE status <> 'Returned' AND due_date < CURDATE() "
+                + "ON DUPLICATE KEY UPDATE overdue_days = VALUES(overdue_days), "
+                + "penalty_amount = VALUES(penalty_amount)");
 
-                overdueModel.addRow(new Object[] {
-                        rs.getInt("overdue_id"),
-                        rs.getInt("borrowing_id"),
-                        rs.getString("full_name"),
-                        rs.getString("title"),
-                        rs.getDate("due_date"),
-                        rs.getInt("overdue_days"),
-                        rs.getBigDecimal("penalty_amount")
-                });
-            }
+        st.executeUpdate(
+                "UPDATE borrowing SET status = 'Overdue' "
+                + "WHERE status = 'Borrowed' AND due_date < CURDATE()");
 
-        } catch (SQLException ex) {
-
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Unable to load overdue records: " + ex.getMessage());
-        }
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(
+                this, "Unable to update overdue records: " + ex.getMessage());
     }
 
-    // ================= REFRESH ALL =================
+    String sql = "SELECT o.overdue_id, o.borrowing_id, "
+            + "br.full_name, bk.title, b.due_date, "
+            + "o.overdue_days, o.penalty_amount "
+            + "FROM overdue_records o "
+            + "JOIN borrowing b ON o.borrowing_id = b.borrowing_id "
+            + "JOIN borrowers br ON b.borrower_id = br.borrower_id "
+            + "JOIN books bk ON b.book_id = bk.book_id "
+            + "ORDER BY o.overdue_days DESC";
+
+    try (Connection conn = DBConnection.getConnection();
+            Statement st = conn.createStatement();
+            ResultSet rs = st.executeQuery(sql)) {
+
+        while (rs.next()) {
+            overdueModel.addRow(new Object[] {
+                    rs.getInt("overdue_id"),
+                    rs.getInt("borrowing_id"),
+                    rs.getString("full_name"),
+                    rs.getString("title"),
+                    rs.getDate("due_date"),
+                    rs.getInt("overdue_days"),
+                    rs.getBigDecimal("penalty_amount")
+            });
+        }
+
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(
+                this, "Unable to load overdue records: " + ex.getMessage());
+    }
+}
+
+    
 
     private void refreshAllTables() {
 
@@ -720,7 +741,6 @@ public class BorrowReturnPanel extends JPanel {
         loadOverdueRecords();
     }
 
-    // ================= TAB NAVIGATION =================
 
     public void showTab(int index) {
 
